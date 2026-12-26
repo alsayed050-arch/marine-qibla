@@ -1,0 +1,50 @@
+MARINE QIBLA — FINAL PWA RELEASE
+Design: D reference layout
+Platforms: Android + iPhone/iPad (iOS/iPadOS)
+Release type: Installable web app (PWA)
+
+WHAT IS INCLUDED
+- index.html: app and calculations
+- manifest.webmanifest: install metadata
+- sw.js: offline cache
+- icons/: Android and Apple home-screen icons
+
+PUBLISH TO GITHUB PAGES
+1. Open the marine-qibla repository on GitHub.
+2. In the repository, replace the existing index.html, sw.js and manifest.webmanifest.
+3. Upload the entire icons folder (including all three PNG files).
+4. Commit the changes to the main branch.
+5. Keep GitHub Pages enabled and wait for the deployment to finish.
+6. Open the published HTTPS site once while online, then share that site URL with friends.
+
+ANDROID INSTALL
+1. Open the shared HTTPS link in Chrome.
+2. Tap the browser menu (three dots).
+3. Choose "Install app" or "Add to Home screen".
+4. Confirm. Marine Qibla will appear as an app icon.
+
+IPHONE / IPAD INSTALL
+1. Open the shared HTTPS link in Safari (not an in-app browser).
+2. Tap the Share icon.
+3. Choose "Add to Home Screen".
+4. Tap Add. The app icon will appear on the Home Screen.
+
+OFFLINE / GPS NOTES
+- Open the app once while connected to the internet so its files can be cached.
+- The calculation interface can then load offline.
+- GPS requires location permission and a secure HTTPS website. GPS may not provide updates while the browser/app is suspended in the background.
+- The app uses manual Gyro True Heading input. It does not connect directly to the ship gyro or NMEA.
+- Not a certified navigation instrument; verify readings independently.
+
+IMPORTANT
+This is one shared PWA release for Android and iOS. It is not a Play Store APK or an App Store IPA.
+
+FONT UPDATE
+- Bundled Inter Display for English labels and numerals.
+- Bundled Noto Sans Arabic for Arabic text.
+- Fonts are stored locally and precached for offline use; no external font service is required.
+
+COMPACT DISPLAY UPDATE
+- Added compact responsive layout tuned for Galaxy S26 Ultra portrait viewport.
+- Reduces header, compass, readout cards, GPS strip and input controls to fit the primary dashboard on one screen where the available viewport height permits.
+- Browser chrome, display scaling, accessibility font scaling, and standalone vs browser mode can affect exact fit.
