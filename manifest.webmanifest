@@ -1,9 +1,0 @@
-{
-  "name": "Marine Qibla",
-  "short_name": "Marine Qibla",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#071c2e",
-  "theme_color": "#071c2e",
-  "description": "Offline Qibla bearing calculator for seafarers"
-}
