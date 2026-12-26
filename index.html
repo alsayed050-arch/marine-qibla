@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031421">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Marine Qibla</title>
+<style>
+:root{color-scheme:dark;--bg:#031421;--panel:#041a29;--cyan:#19c8df;--cyan2:#20bcd5;--yellow:#f2df00;--green:#00e45d;--white:#f3f7fa;--muted:#a9bdc8;--edge:#1683a0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#062238 0,#031421 68%);color:var(--white);font-family:Arial,system-ui,sans-serif}
+main{width:min(100%,560px);margin:auto;padding:12px 13px 25px}
+.frame{border:2px solid #67b4d5;border-radius:34px;padding:15px 13px 20px;background:rgba(1,17,29,.76);box-shadow:0 0 0 1px #0a3850,0 12px 32px #0006}
+header{position:relative;text-align:center;padding:3px 32px 18px}
+.brand{font-size:clamp(23px,6vw,34px);font-weight:900;letter-spacing:.2px;color:var(--cyan);line-height:1.2;direction:ltr}
+.brand .anchor{color:#dcebf1;margin-right:8px}
+.subtitle{font-size:clamp(12px,3.1vw,17px);font-weight:700;color:#d3dce1;margin-top:5px}
+.settings{position:absolute;right:0;top:5px;color:#dcebf1;font-size:28px;line-height:1}
+.bearing-bar{border:2px solid var(--cyan);border-radius:22px;min-height:112px;padding:12px 9px;display:grid;grid-template-columns:58px minmax(0,1fr) 1.1fr 62px;align-items:center;gap:5px;direction:ltr}
+.kaaba{font-size:42px;color:var(--yellow);text-align:center;filter:saturate(1.2)}
+.bearing-label{font-size:clamp(13px,3.5vw,19px);font-weight:900;color:#e6edf1;text-align:center;line-height:1.3}
+.bearing-label small{display:block;font-size:clamp(12px,3.2vw,17px);font-weight:700;margin-top:4px;direction:rtl}
+.bearing-number{font-size:clamp(35px,9vw,58px);font-weight:900;color:var(--yellow);text-align:center;white-space:nowrap;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.bearing-dir{font-size:clamp(21px,5.5vw,34px);font-weight:900;color:var(--cyan);text-align:center}
+.instrument-area{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.53fr);gap:10px;align-items:center;padding:18px 0 14px;direction:ltr}
+.compass{position:relative;width:100%;aspect-ratio:1/1;max-height:390px;display:flex;align-items:center;justify-content:center}
+.arc-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ship-svg{position:relative;width:26%;height:76%;z-index:2;overflow:visible}
+.ship-outline{fill:none;stroke:#f0f5f7;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ship-inner{fill:none;stroke:#9eafb9;stroke-width:1.5}
+.ship-grid{stroke:#8ca2af;stroke-width:1;opacity:.5}
+.q-arrow{position:absolute;z-index:4;left:50%;top:50%;width:0;height:0;transform-origin:0 0;pointer-events:none}
+.q-arrow .shaft{position:absolute;left:-3px;top:-43%;width:6px;height:43%;background:var(--cyan);border-radius:8px;box-shadow:0 0 9px #19c8dfaa}
+.q-arrow .head{position:absolute;left:0;top:-43%;transform:translate(-50%,-100%);width:0;height:0;border-top:0;border-bottom:24px solid var(--cyan);border-left:12px solid transparent;border-right:12px solid transparent;filter:drop-shadow(0 0 4px #19c8df)}
+.center-dot{position:absolute;left:50%;top:50%;z-index:5;width:21px;height:21px;transform:translate(-50%,-50%);border-radius:50%;background:var(--cyan);border:5px solid #e9fbff;box-shadow:0 0 0 3px #07364a}
+.deg{position:absolute;font-weight:900;font-size:clamp(15px,4vw,25px);color:#f3f7fa;z-index:3}
+.deg.n{top:1%;left:50%;transform:translateX(-50%);color:#ef2d2d}
+.deg.e{right:1%;top:49%;transform:translateY(-50%)}
+.deg.s{bottom:0;left:50%;transform:translateX(-50%)}
+.deg.w{left:1%;top:49%;transform:translateY(-50%)}
+.readout-stack{display:flex;flex-direction:column;gap:7px}
+.readout{border:2px solid #12617b;border-radius:17px;min-height:112px;padding:11px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#031724}
+.readout .rlabel{font-size:clamp(14px,3.6vw,20px);font-weight:900;color:#e6f0f4;line-height:1.45}
+.readout .rvalue{font-size:clamp(29px,7.5vw,43px);font-weight:900;color:var(--white);direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:5px}
+.readout.rel .rlabel{color:var(--cyan)}
+.readout.rel .rvalue{color:var(--yellow)}
+.readout.direction .rvalue{font-size:clamp(22px,5.7vw,32px)}
+.gps-bar{border:2px solid #079a4b;border-radius:22px;min-height:82px;margin-top:14px;padding:10px 10px;display:grid;grid-template-columns:44px minmax(0,1fr) auto 45px;align-items:center;gap:8px;direction:ltr;background:#031a22}
+.pin{font-size:36px;color:var(--green);text-align:center}
+.gps-coords{font-size:clamp(12px,3.2vw,19px);font-weight:800;color:#f1f5f7;direction:ltr;text-align:center;white-space:normal;line-height:1.3}
+.gps-accuracy{font-size:clamp(13px,3.4vw,20px);font-weight:900;color:#f1f5f7;border-left:1px solid #17617a;padding:0 9px;white-space:nowrap;direction:ltr}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:30px}
+.bars i{display:block;width:5px;background:var(--green);border-radius:2px 2px 0 0;height:9px}.bars i:nth-child(2){height:15px}.bars i:nth-child(3){height:22px}.bars i:nth-child(4){height:29px}
+.controls{margin-top:13px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.control-card{border:1px solid #16506a;border-radius:13px;background:#061d2c;padding:11px}
+.control-card h3{font-size:12px;color:#d9e8ee;margin:0 0 7px}
+label{display:block;color:#a9bdc8;font-size:10px;margin:8px 0 4px}
+input{width:100%;border:1px solid #24566c;border-radius:8px;background:#031522;color:#fff;padding:10px;font-size:16px;direction:ltr;text-align:left;outline:none}
+input:focus{border-color:var(--cyan)}
+button{width:100%;border:1px solid #1683a0;border-radius:8px;background:#0b3b50;color:#e9faff;padding:10px 8px;margin-top:7px;font-size:11px;font-weight:800}
+button.primary{background:var(--cyan);color:#031421}
+button:disabled{opacity:.45}
+.status,.note{font-size:10px;line-height:1.65;color:#9fb4c0;margin-top:7px}
+.warn{color:#e6ce63}.ok{color:#43e79b}.error{color:#ff958c}
+.footer{text-align:center;color:#66869a;font-size:9px;margin-top:12px}
+@media(max-width:390px){main{padding:8px 8px 20px}.frame{padding:12px 9px 15px;border-radius:27px}.bearing-bar{grid-template-columns:39px minmax(0,1fr) 1fr 42px;min-height:92px}.kaaba{font-size:32px}.instrument-area{gap:5px;padding:13px 0 8px}.readout{min-height:95px;border-radius:13px;padding:8px 3px}.readout-stack{gap:5px}.gps-bar{grid-template-columns:29px minmax(0,1fr) auto 28px;gap:4px;min-height:68px;padding:7px 5px}.pin{font-size:28px}.gps-accuracy{padding:0 5px}.bars i{width:4px}}
+</style>
+</head>
+<body><main><div class="frame">
+<header><div class="settings" aria-hidden="true">⚙</div><div class="brand"><span class="anchor">⚓</span> MARINE QIBLA</div><div class="subtitle">اتجاه القبلة للبحّارة • حساب محلي بدون إنترنت</div></header>
+<section class="bearing-bar">
+ <div class="kaaba" aria-hidden="true">▣</div>
+ <div class="bearing-label">TRUE QIBLA BEARING<small>بالنسبة للشمال الحقيقي</small></div>
+ <div class="bearing-number" id="qibla">—.—°</div><div class="bearing-dir" id="qdir">—</div>
+</section>
+<section class="instrument-area">
+ <div class="compass">
+  <svg class="arc-svg" viewBox="0 0 400 400" aria-hidden="true">
+   <path d="M42 200 A158 158 0 0 1 358 200" fill="none" stroke="#124e63" stroke-width="2"/>
+   <path d="M42 200 A158 158 0 0 0 358 200" fill="none" stroke="#124e63" stroke-width="2" stroke-dasharray="3 9"/>
+   <g id="ticks" stroke="#159bb5" stroke-width="2" opacity=".9"></g>
+   <path d="M200 38 L200 57" stroke="#ef3030" stroke-width="4"/>
+  </svg>
+  <span class="deg n" id="north">0°</span><span class="deg e">90°</span><span class="deg s">180°</span><span class="deg w">270°</span>
+  <svg class="ship-svg" viewBox="0 0 100 300" aria-label="Top view ship">
+   <path class="ship-outline" d="M50 5 C72 28 82 52 83 80 L83 238 C82 265 69 287 50 296 C31 287 18 265 17 238 L17 80 C18 52 28 28 50 5Z"/>
+   <path class="ship-outline" d="M31 49 Q50 40 69 49 L76 67 Q50 62 24 67Z"/>
+   <rect x="24" y="83" width="52" height="169" rx="4" class="ship-inner"/>
+   <g class="ship-grid"><path d="M24 112 H76 M24 142 H76 M24 172 H76 M24 202 H76 M24 232 H76 M50 83 V252"/></g>
+   <path class="ship-outline" d="M23 260 Q50 271 77 260"/>
+  </svg>
+  <div class="q-arrow" id="qArrow" style="display:none"><div class="shaft"></div><div class="head"></div></div><div class="center-dot"></div>
+ </div>
+ <div class="readout-stack">
+  <div class="readout"><div class="rlabel">SHIP<br>HEADING</div><div class="rvalue" id="headingRead">000.0°</div></div>
+  <div class="readout rel"><div class="rlabel">REL. QIBLA</div><div class="rvalue" id="relative">—.—°</div></div>
+  <div class="readout direction"><div class="rlabel">DIRECTION</div><div class="rvalue" id="relDir">—</div></div>
+ </div>
+</section>
+<section class="gps-bar">
+ <div class="pin" aria-hidden="true">●</div><div class="gps-coords" id="gpsSummary">GPS: لم يتم تحديد الموقع</div><div class="gps-accuracy" id="accuracy">± — m</div><div class="bars" id="gpsBars"><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="controls">
+ <div class="control-card"><h3>SHIP HEADING / GYRO</h3><label for="heading">Gyro True Heading (0–359.9°)</label><input id="heading" type="number" min="0" max="359.9" step=".1" value="0" inputmode="decimal"><div class="status warn">أدخل قراءة True Heading من الجايرو.</div></div>
+ <div class="control-card"><h3>GPS POSITION</h3><div class="status" id="gpsStatus">GPS standby</div><button class="primary" id="startGps">START LIVE GPS</button><button id="stopGps" disabled>STOP GPS</button><label for="lat">Latitude</label><input id="lat" type="number" step="any" placeholder="30.044"><label for="lon">Longitude</label><input id="lon" type="number" step="any" placeholder="31.236"><button id="calc">CALCULATE MANUALLY</button><div class="status" id="manualStatus"></div></div>
+</section>
+<div class="footer">MARINE QIBLA • TRUE NORTH • BRIDGE INSTRUMENT</div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id),K={lat:21.422487,lon:39.826206},norm=x=>((x%360)+360)%360;
+function bearing(lat,lon){const p=lat*Math.PI/180,k=K.lat*Math.PI/180,dl=(K.lon-lon)*Math.PI/180;return norm(Math.atan2(Math.sin(dl),Math.cos(p)*Math.tan(k)-Math.sin(p)*Math.cos(dl))*180/Math.PI)}
+function compass(d){return ["N","NE","E","SE","S","SW","W","NW"][Math.floor((norm(d)+22.5)/45)%8]}
+function relName(d){d=norm(d);if(d<.5||d>359.5)return "Ahead";if(d<89.5)return "Starboard";if(d<90.5)return "Starboard";if(d<179.5)return "Aft Starboard";if(d<180.5)return "Astern";if(d<269.5)return "Aft Port";return "Port"}
+let q=null,watch=null,last=null;
+const tg=$("ticks");for(let i=0;i<=36;i++){let a=(-90+i*5)*Math.PI/180,r1=158,r2=i%9===0?140:(i%3===0?146:151),x1=200+Math.cos(a)*r1,y1=200+Math.sin(a)*r1,x2=200+Math.cos(a)*r2,y2=200+Math.sin(a)*r2;let l=document.createElementNS("http://www.w3.org/2000/svg","line");l.setAttribute("x1",x1);l.setAttribute("y1",y1);l.setAttribute("x2",x2);l.setAttribute("y2",y2);if(i%9===0)l.setAttribute("stroke-width","3");tg.appendChild(l)}
+function update(){let h=Number($("heading").value),ok=$("heading").value.trim()!==""&&Number.isFinite(h)&&h>=0&&h<360;$("headingRead").textContent=ok?h.toFixed(1).padStart(5,"0")+"°":"—";if(q===null)return;$("qibla").textContent=q.toFixed(1)+"°";$("qdir").textContent=compass(q);if(ok){let r=norm(q-h);$("relative").textContent=r.toFixed(1)+"°";$("relDir").textContent=relName(r);$("qArrow").style.display="block";$("qArrow").style.transform=`rotate(${r}deg)`}else{$("relative").textContent="—.—°";$("relDir").textContent="—";$("qArrow").style.display="none"}}
+function setPos(lat,lon,acc,time,source){$("lat").value=lat.toFixed(6);$("lon").value=lon.toFixed(6);q=bearing(lat,lon);update();$("gpsSummary").textContent=`GPS: ${Math.abs(lat).toFixed(3)}° ${lat>=0?"N":"S"}, ${Math.abs(lon).toFixed(3)}° ${lon>=0?"E":"W"}`;$("accuracy").textContent=Number.isFinite(acc)?"± "+Math.round(acc)+" m":"Manual";$("gpsStatus").innerHTML=source==="gps"?'<span class="ok">LIVE GPS FIX RECEIVED</span>':'MANUAL POSITION';}
+function start(){if(!navigator.geolocation){$("gpsStatus").textContent="Geolocation not supported.";return}if(location.protocol!=="https:"&&location.hostname!=="localhost"){$("gpsStatus").innerHTML='<span class="error">GPS requires HTTPS.</span>';return}if(watch!==null)return;$("gpsStatus").textContent="Searching for GPS fix…";$("startGps").disabled=true;$("stopGps").disabled=false;watch=navigator.geolocation.watchPosition(p=>{last=p;setPos(p.coords.latitude,p.coords.longitude,p.coords.accuracy,p.timestamp,"gps")},e=>{let m={1:"Location permission denied.",2:"Position unavailable. Try manual coordinates.",3:"GPS timeout; still waiting."};$("gpsStatus").innerHTML='<span class="error">'+(m[e.code]||"GPS error")+'</span>';if(e.code===1)stop()},{enableHighAccuracy:true,timeout:60000,maximumAge:5000})}
+function stop(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}$("startGps").disabled=false;$("stopGps").disabled=true;$("gpsStatus").textContent=last?"GPS stopped; last fix retained.":"GPS stopped."}
+$("startGps").onclick=start;$("stopGps").onclick=stop;$("heading").oninput=update;
+$("calc").onclick=()=>{let lat=Number($("lat").value),lon=Number($("lon").value);if($("lat").value.trim()===""||$("lon").value.trim()===""||!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180){$("manualStatus").innerHTML='<span class="error">Enter valid coordinates.</span>';return}setPos(lat,lon,NaN,Date.now(),"manual");$("manualStatus").textContent="Bearing calculated from manual coordinates."};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
