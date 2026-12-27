@@ -136,6 +136,21 @@ button:disabled{opacity:.45}
   .footer{display:none}
 }
 
+
+.prayer-panel{margin-top:8px;border:1.5px solid #1683a0;border-radius:14px;background:#041a29;padding:9px}
+.prayer-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.prayer-title{font-size:12px;font-weight:900;color:var(--cyan);letter-spacing:.5px}
+.prayer-subtitle{font-family:MarineArabic,sans-serif;font-size:10px;color:#c3d2d9;margin-top:2px}
+.prayer-next{font-family:MarineArabic,sans-serif;color:var(--yellow);font-size:10px;text-align:right;max-width:48%}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.prayer-time{border:1px solid #15506a;border-radius:8px;background:#031522;text-align:center;padding:6px 2px}
+.prayer-time span{display:block;font-size:9px;color:#9fb8c5;font-weight:800}
+.prayer-time b{display:block;font-size:clamp(15px,4vw,20px);color:#f3f7fa;font-variant-numeric:tabular-nums;margin-top:2px}
+.prayer-settings{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:7px;align-items:end}
+.prayer-settings label{margin:2px 0;font-size:9px}
+.prayer-settings select,.prayer-settings input{width:100%;min-width:0;background:#031522;color:#fff;border:1px solid #24566c;border-radius:7px;padding:6px;font-size:11px;min-height:31px}
+.prayer-foot{font-family:MarineArabic,sans-serif;font-size:9px;line-height:1.5;color:#9fb4c0;margin-top:6px}
+@media(max-width:480px) and (min-height:760px){.prayer-panel{margin-top:5px;padding:6px;border-radius:10px}.prayer-head{margin-bottom:5px}.prayer-title{font-size:10px}.prayer-subtitle{font-size:8px}.prayer-next{font-size:8px}.prayer-grid{gap:4px}.prayer-time{padding:4px 1px}.prayer-time span{font-size:7px}.prayer-time b{font-size:14px}.prayer-settings{margin-top:5px;gap:4px}.prayer-settings label{font-size:7px}.prayer-settings select,.prayer-settings input{font-size:10px;padding:4px;min-height:27px}.prayer-foot{font-size:7px;margin-top:4px}}
 </style>
 </head>
 <body><main><div class="frame">
@@ -183,6 +198,25 @@ button:disabled{opacity:.45}
 <section class="gps-bar">
  <div class="pin" aria-hidden="true">●</div><div class="gps-coords" id="gpsSummary">GPS: لم يتم تحديد الموقع</div><div class="gps-accuracy" id="accuracy">± — m</div><div class="bars" id="gpsBars"><i></i><i></i><i></i><i></i></div>
 </section>
+
+<section class="prayer-panel" id="prayerPanel">
+ <div class="prayer-head"><div><div class="prayer-title">PRAYER TIMES</div><div class="prayer-subtitle">مواقيت الصلاة حسب موقع السفينة</div></div><div class="prayer-next" id="nextPrayer">بانتظار تحديد الموقع</div></div>
+ <div class="prayer-grid">
+  <div class="prayer-time"><span>FAJR</span><b id="pt-fajr">—:—</b></div>
+  <div class="prayer-time"><span>SUNRISE</span><b id="pt-sunrise">—:—</b></div>
+  <div class="prayer-time"><span>DHUHR</span><b id="pt-dhuhr">—:—</b></div>
+  <div class="prayer-time"><span>ASR</span><b id="pt-asr">—:—</b></div>
+  <div class="prayer-time"><span>MAGHRIB</span><b id="pt-maghrib">—:—</b></div>
+  <div class="prayer-time"><span>ISHA</span><b id="pt-isha">—:—</b></div>
+ </div>
+ <div class="prayer-settings">
+  <label for="prayerMethod">Calculation method</label>
+  <select id="prayerMethod"><option value="egypt">Egyptian General Authority (19.5° / 17.5°)</option><option value="mwl">Muslim World League (18° / 17°)</option><option value="umm">Umm al-Qura (18.5° / 90 min Isha)</option><option value="karachi">University of Islamic Sciences, Karachi (18° / 18°)</option></select>
+  <label for="utcOffset">Vessel UTC offset (hours)</label>
+  <input id="utcOffset" type="number" min="-12" max="14" step="0.5">
+ </div>
+ <div class="prayer-foot" id="prayerStatus">تُحسب المواقيت محليًا بدون إنترنت. اضبط فرق التوقيت حسب توقيت السفينة.</div>
+</section>
 <section class="controls">
  <div class="control-card"><h3>SHIP HEADING / GYRO</h3><label for="heading">Gyro True Heading (0–359.9°)</label><input id="heading" type="number" min="0" max="359.9" step=".1" value="0" inputmode="decimal"><div class="status warn">أدخل قراءة True Heading من الجايرو.</div></div>
  <div class="control-card"><h3>GPS POSITION</h3><div class="status" id="gpsStatus">GPS standby</div><button class="primary" id="startGps">START LIVE GPS</button><button id="stopGps" disabled>STOP GPS</button><label for="lat">Latitude</label><input id="lat" type="number" step="any" placeholder="30.044"><label for="lon">Longitude</label><input id="lon" type="number" step="any" placeholder="31.236"><button id="calc">CALCULATE MANUALLY</button><div class="status" id="manualStatus"></div></div>
@@ -202,6 +236,59 @@ function start(){if(!navigator.geolocation){$("gpsStatus").textContent="Geolocat
 function stop(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null}$("startGps").disabled=false;$("stopGps").disabled=true;$("gpsStatus").textContent=last?"GPS stopped; last fix retained.":"GPS stopped."}
 $("startGps").onclick=start;$("stopGps").onclick=stop;$("heading").oninput=update;
 $("calc").onclick=()=>{let lat=Number($("lat").value),lon=Number($("lon").value);if($("lat").value.trim()===""||$("lon").value.trim()===""||!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180){$("manualStatus").innerHTML='<span class="error">Enter valid coordinates.</span>';return}setPos(lat,lon,NaN,Date.now(),"manual");$("manualStatus").textContent="Bearing calculated from manual coordinates."};
+
+const prayerMethods={egypt:{fajr:19.5,isha:17.5},mwl:{fajr:18,isha:17},umm:{fajr:18.5,isha:0},karachi:{fajr:18,isha:18}};
+function vesselNow(offset){return new Date(Date.now()+offset*3600000)}
+function solarData(date,lat,lon,offset){
+ const start=Date.UTC(date.getUTCFullYear(),0,1),day=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-start)/86400000)+1;
+ const g=2*Math.PI/365*(day-1);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const phi=lat*Math.PI/180,solarNoon=720-4*lon-eq+offset*60;
+ function eventMinutes(altitude,afternoon=false){
+  let h;
+  if(afternoon){const angle=Math.atan(1/(1+Math.tan(Math.abs(phi-dec))));altitude=angle}
+  const c=(Math.sin(altitude)-Math.sin(phi)*Math.sin(dec))/(Math.cos(phi)*Math.cos(dec));
+  if(!Number.isFinite(c)||c< -1||c>1)return null;
+  h=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI*4;
+  return h;
+ }
+ const fajrH=eventMinutes(-prayerMethods[$("prayerMethod").value].fajr*Math.PI/180);
+ const riseH=eventMinutes(-0.833*Math.PI/180);
+ const asrH=eventMinutes(0,true);
+ const ishaAngle=prayerMethods[$("prayerMethod").value].isha;
+ const ishaH=ishaAngle?eventMinutes(-ishaAngle*Math.PI/180):null;
+ if([fajrH,riseH,asrH].some(x=>x===null)|| (ishaAngle&&ishaH===null))return null;
+ const sunrise=solarNoon-riseH,sunset=solarNoon+riseH;
+ return {fajr:solarNoon-fajrH,dhuhr:solarNoon+2,asr:solarNoon+asrH,maghrib:sunset,isha:ishaAngle?solarNoon+ishaH:sunset+90,sunrise};
+}
+function clockText(min){if(min===null||!Number.isFinite(min))return"—:—";let n=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function renderPrayer(){
+ const offset=Number($("utcOffset").value);
+ if(!Number.isFinite(offset)||offset< -12||offset>14){$("prayerStatus").textContent="أدخل UTC offset صحيح بين -12 و +14.";return}
+ if(q===null){$("prayerStatus").textContent="حدد موقع السفينة باستخدام GPS أو الإحداثيات اليدوية أولًا.";return}
+ const now=vesselNow(offset),date=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+ const p=solarData(date,Number($("lat").value),Number($("lon").value),offset);
+ const ids=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
+ if(!p){ids.forEach(id=>$("pt-"+id).textContent="N/A");$("nextPrayer").textContent="الموقع عالي العرض أو لا تتوفر زاوية شمسية لهذا اليوم";$("prayerStatus").textContent="تعذّر حساب بعض المواقيت فلكيًا عند خط العرض الحالي. لا تستخدم أوقاتًا تقديرية على أنها دقيقة.";return}
+ ids.forEach(id=>$("pt-"+id).textContent=clockText(p[id]));
+ const prayers=[["الفجر",p.fajr],["الظهر",p.dhuhr],["العصر",p.asr],["المغرب",p.maghrib],["العشاء",p.isha]];
+ const current=now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60;
+ let upcoming=prayers.find(x=>x[1]>current);
+ let label,mins;
+ if(upcoming){label=upcoming[0];mins=upcoming[1]-current}
+ else{const tomorrow=new Date(date.getTime()+86400000),next=solarData(tomorrow,Number($("lat").value),Number($("lon").value),offset);if(!next){$("nextPrayer").textContent="الموعد التالي غير متاح";return}label="الفجر";mins=1440-current+next.fajr}
+ $("nextPrayer").textContent="الصلاة القادمة: "+label+" • بعد "+Math.floor(mins/60)+" س "+Math.floor(mins%60)+" د";
+ $("prayerStatus").textContent="حساب فلكي محلي • التاريخ حسب UTC offset المحدد • راجع التوقيت وطريقة الحساب المعتمدة على السفينة.";
+}
+$("prayerMethod").addEventListener("change",renderPrayer);
+$("utcOffset").addEventListener("change",()=>{localStorage.setItem("marineQiblaUtcOffset",$("utcOffset").value);renderPrayer()});
+const savedOffset=localStorage.getItem("marineQiblaUtcOffset");
+$("utcOffset").value=savedOffset!==null?savedOffset:String(-new Date().getTimezoneOffset()/60);
+const originalSetPos=setPos;
+setPos=function(lat,lon,acc,time,source){originalSetPos(lat,lon,acc,time,source);renderPrayer()};
+setInterval(renderPrayer,30000);
+
 window.addEventListener("resize",()=>{if(q!==null)update()});
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script></body></html>
