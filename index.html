@@ -320,7 +320,7 @@ function renderPrayer(){
 function syncMethodControls(){const isUmm=$("prayerMethod").value==="umm";$("ummRamadanRow").hidden=!isUmm;renderPrayer()}
 $("prayerMethod").addEventListener("change",syncMethodControls);
 $("ummRamadan").addEventListener("change",renderPrayer);
-$("utcOffset").addEventListener("change",()=>{localStorage.setItem("marineQiblaUtcOffset",$("utcOffset").value);renderPrayer()});
+$("utcOffset").addEventListener("change",()=>{try{localStorage.setItem("marineQiblaUtcOffset",$("utcOffset").value)}catch(e){}renderPrayer()});
 let savedOffset=null;try{savedOffset=localStorage.getItem("marineQiblaUtcOffset")}catch(e){}
 $("utcOffset").value=savedOffset!==null?savedOffset:String(-new Date().getTimezoneOffset()/60);
 const originalSetPos=setPos;
