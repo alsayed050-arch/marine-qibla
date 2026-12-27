@@ -5,7 +5,7 @@
 ## Current software configuration
 
 - Default calculation convention: Egyptian General Authority of Survey preset (Fajr 19.5°, Isha 17.5°).
-- Optional conventions: Muslim World League (18°/17°), Umm al-Qura (18.5° Fajr; 90 minutes after Maghrib), Karachi (18°/18°), and JAKIM Malaysia reference angles (20°/18°).
+- Optional conventions: Muslim World League (18°/17°), Umm al-Qura (18.5° Fajr; 90 minutes after Maghrib), Karachi (18°/18°), and JAKIM Malaysia reference angles (18°/18°).
 - Asr: Shafi'i shadow factor (1) only.
 - Umm al-Qura Ramadan adjustment: user-selectable +30 minutes to Isha (120 minutes after Maghrib total). The app does not infer the Hijri month automatically.
 - Time basis: user-selected vessel UTC offset; GPS/manual coordinates are used as a point location.
