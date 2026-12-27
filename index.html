@@ -213,7 +213,7 @@ button:disabled{opacity:.45}
   <label for="prayerMethod">Calculation method</label>
   <select id="prayerMethod"><option value="egypt">Egyptian General Authority (19.5° / 17.5°)</option><option value="mwl">Muslim World League (18° / 17°)</option><option value="umm">Umm al-Qura (18.5° / 90 min Isha)</option><option value="karachi">University of Islamic Sciences, Karachi (18° / 18°)</option></select>
   <label for="utcOffset">Vessel UTC offset (hours)</label>
-  <input id="utcOffset" type="number" min="-12" max="14" step="0.5">
+  <input id="utcOffset" type="number" min="-12" max="14" step="0.25">
  </div>
  <div class="prayer-foot" id="prayerStatus">تُحسب المواقيت محليًا بدون إنترنت. اضبط فرق التوقيت حسب توقيت السفينة.</div>
 </section>
@@ -283,7 +283,7 @@ function renderPrayer(){
 }
 $("prayerMethod").addEventListener("change",renderPrayer);
 $("utcOffset").addEventListener("change",()=>{localStorage.setItem("marineQiblaUtcOffset",$("utcOffset").value);renderPrayer()});
-const savedOffset=localStorage.getItem("marineQiblaUtcOffset");
+let savedOffset=null;try{savedOffset=localStorage.getItem("marineQiblaUtcOffset")}catch(e){}
 $("utcOffset").value=savedOffset!==null?savedOffset:String(-new Date().getTimezoneOffset()/60);
 const originalSetPos=setPos;
 setPos=function(lat,lon,acc,time,source){originalSetPos(lat,lon,acc,time,source);renderPrayer()};
