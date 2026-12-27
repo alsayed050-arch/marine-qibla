@@ -227,7 +227,7 @@ button:disabled{opacity:.45}
  </div>
  <div class="prayer-settings">
   <label for="prayerMethod">Calculation method</label>
-  <select id="prayerMethod"><option value="egypt">Egyptian General Authority (19.5° / 17.5°)</option><option value="mwl">Muslim World League (18° / 17°)</option><option value="umm">Umm al-Qura (18.5° / 90 min Isha)</option><option value="jakim">JAKIM Malaysia reference (20° / 18°)</option><option value="karachi">University of Islamic Sciences, Karachi (18° / 18°)</option></select>
+  <select id="prayerMethod"><option value="egypt">Egyptian General Authority (19.5° / 17.5°)</option><option value="mwl">Muslim World League (18° / 17°)</option><option value="umm">Umm al-Qura (18.5° / 90 min Isha)</option><option value="jakim">JAKIM Malaysia reference (18° / 18°)</option><option value="karachi">University of Islamic Sciences, Karachi (18° / 18°)</option></select>
   <label for="utcOffset">Vessel UTC offset (hours)</label>
   <input id="utcOffset" type="number" min="-12" max="14" step="0.25">
  </div>
@@ -253,7 +253,7 @@ function stop(){if(watch!==null){navigator.geolocation.clearWatch(watch);watch=n
 $("startGps").onclick=start;$("stopGps").onclick=stop;$("heading").oninput=update;
 $("calc").onclick=()=>{let lat=Number($("lat").value),lon=Number($("lon").value);if($("lat").value.trim()===""||$("lon").value.trim()===""||!Number.isFinite(lat)||!Number.isFinite(lon)||lat< -90||lat>90||lon< -180||lon>180){$("manualStatus").innerHTML='<span class="error">Enter valid coordinates.</span>';return}setPos(lat,lon,NaN,Date.now(),"manual");$("manualStatus").textContent="Bearing calculated from manual coordinates."};
 
-const prayerMethods={egypt:{fajr:19.5,isha:17.5},mwl:{fajr:18,isha:17},umm:{fajr:18.5,isha:0},karachi:{fajr:18,isha:18},jakim:{fajr:20,isha:18}};
+const prayerMethods={egypt:{fajr:19.5,isha:17.5},mwl:{fajr:18,isha:17},umm:{fajr:18.5,isha:0},karachi:{fajr:18,isha:18},jakim:{fajr:18,isha:18}};
 function vesselNow(offset){return new Date(Date.now()+offset*3600000)}
 function solarData(date,lat,lon,offset){
  const start=Date.UTC(date.getUTCFullYear(),0,1),day=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-start)/86400000)+1;
