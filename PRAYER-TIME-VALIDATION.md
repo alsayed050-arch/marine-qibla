@@ -48,7 +48,7 @@ Do not compare a ship's point coordinates with a nearby city's zone timetable an
 1. The current solar routine is a compact offline approximation. It has not yet been proven to meet the tolerances above.
 2. High-latitude cases without a valid solar angle are displayed as N/A. No high-latitude jurisprudential adjustment is currently implemented.
 3. The app uses Shafi'i Asr only; Hanafi Asr is not currently selectable.
-4. JAKIM option uses 20° Fajr / 18° Isha as a reference convention, not the full official zone algorithm.
+4. JAKIM option uses 18° Fajr / 18° Isha as a reference convention, not the full official zone algorithm.
 5. Egyptian preset values are conventional parameters; local official calendars and scholarly determinations may differ.
 6. The Umm al-Qura +30-minute Ramadan Isha adjustment is manual because the app does not yet include an authoritative Hijri calendar determination.
 7. Vessel time-zone offset must be entered correctly and updated when the vessel changes time zones.
