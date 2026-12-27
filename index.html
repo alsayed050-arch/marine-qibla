@@ -151,6 +151,16 @@ button:disabled{opacity:.45}
 .prayer-settings select,.prayer-settings input{width:100%;min-width:0;background:#031522;color:#fff;border:1px solid #24566c;border-radius:7px;padding:6px;font-size:11px;min-height:31px}
 .prayer-foot{font-family:MarineArabic,sans-serif;font-size:9px;line-height:1.5;color:#9fb4c0;margin-top:6px}
 @media(max-width:480px) and (min-height:760px){.prayer-panel{margin-top:5px;padding:6px;border-radius:10px}.prayer-head{margin-bottom:5px}.prayer-title{font-size:10px}.prayer-subtitle{font-size:8px}.prayer-next{font-size:8px}.prayer-grid{gap:4px}.prayer-time{padding:4px 1px}.prayer-time span{font-size:7px}.prayer-time b{font-size:14px}.prayer-settings{margin-top:5px;gap:4px}.prayer-settings label{font-size:7px}.prayer-settings select,.prayer-settings input{font-size:10px;padding:4px;min-height:27px}.prayer-foot{font-size:7px;margin-top:4px}}
+
+.ramadan-strip{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:7px 0}
+.ramadan-time{border:1.5px solid #1683a0;border-radius:10px;background:#031522;text-align:center;padding:7px 4px}
+.ramadan-time span{display:block;font-size:9px;font-weight:900;letter-spacing:.25px;color:#b8d0da}
+.ramadan-time b{display:block;font-size:clamp(21px,5.5vw,29px);font-weight:900;font-variant-numeric:tabular-nums;margin:2px 0}
+.ramadan-time small{display:block;font-family:MarineArabic,sans-serif;font-size:9px;color:#a9bdc8}
+.ramadan-time.suhoor{border-color:#20bcd5}.ramadan-time.suhoor b{color:#20d9ee}
+.ramadan-time.iftar{border-color:#e4b72c}.ramadan-time.iftar b{color:#f2df00}
+.ramadan-countdown{font-family:MarineArabic,sans-serif;text-align:center;font-size:10px;font-weight:700;color:#f2df00;background:#102333;border-radius:8px;padding:6px;margin-bottom:7px}
+@media(max-width:480px) and (min-height:760px){.ramadan-strip{gap:4px;margin:5px 0}.ramadan-time{padding:5px 2px;border-radius:8px}.ramadan-time span{font-size:7px}.ramadan-time b{font-size:19px;margin:1px 0}.ramadan-time small{font-size:7px}.ramadan-countdown{font-size:8px;padding:4px;margin-bottom:5px}}
 </style>
 </head>
 <body><main><div class="frame">
@@ -200,13 +210,18 @@ button:disabled{opacity:.45}
 </section>
 
 <section class="prayer-panel" id="prayerPanel">
- <div class="prayer-head"><div><div class="prayer-title">PRAYER TIMES</div><div class="prayer-subtitle">مواقيت الصلاة حسب موقع السفينة</div></div><div class="prayer-next" id="nextPrayer">بانتظار تحديد الموقع</div></div>
+ <div class="prayer-head"><div><div class="prayer-title">PRAYER & RAMADAN TIMES</div><div class="prayer-subtitle">مواقيت الصلاة والصيام حسب موقع السفينة</div></div><div class="prayer-next" id="nextPrayer">بانتظار تحديد الموقع</div></div>
+ <div class="ramadan-strip">
+  <div class="ramadan-time suhoor"><span>FASTING START • FAJR</span><b id="fastStart">—:—</b><small>نهاية السحور وبداية الصيام</small></div>
+  <div class="ramadan-time iftar"><span>IFTAR • SUNSET</span><b id="iftarTime">—:—</b><small>غروب الشمس وموعد الإفطار</small></div>
+ </div>
+ <div class="ramadan-countdown" id="ramadanCountdown">العد التنازلي لموعد الصيام أو الإفطار يظهر بعد تحديد الموقع.</div>
  <div class="prayer-grid">
-  <div class="prayer-time"><span>FAJR</span><b id="pt-fajr">—:—</b></div>
+  <div class="prayer-time"><span>FAJR / FAST START</span><b id="pt-fajr">—:—</b></div>
   <div class="prayer-time"><span>SUNRISE</span><b id="pt-sunrise">—:—</b></div>
   <div class="prayer-time"><span>DHUHR</span><b id="pt-dhuhr">—:—</b></div>
   <div class="prayer-time"><span>ASR</span><b id="pt-asr">—:—</b></div>
-  <div class="prayer-time"><span>MAGHRIB</span><b id="pt-maghrib">—:—</b></div>
+  <div class="prayer-time"><span>MAGHRIB / SUNSET</span><b id="pt-maghrib">—:—</b></div>
   <div class="prayer-time"><span>ISHA</span><b id="pt-isha">—:—</b></div>
  </div>
  <div class="prayer-settings">
@@ -263,6 +278,23 @@ function solarData(date,lat,lon,offset){
  return {fajr:solarNoon-fajrH,dhuhr:solarNoon+2,asr:solarNoon+asrH,maghrib:sunset,isha:ishaAngle?solarNoon+ishaH:sunset+90,sunrise};
 }
 function clockText(min){if(min===null||!Number.isFinite(min))return"—:—";let n=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+
+function ramadanClock(min){return clockText(min)}
+function updateRamadan(p,current,now,offset){
+ $("fastStart").textContent=ramadanClock(p.fajr);
+ $("iftarTime").textContent=ramadanClock(p.maghrib);
+ let next,kind,remaining;
+ if(current<p.fajr){next=p.fajr;kind="بدء الصيام / الفجر"}
+ else if(current<p.maghrib){next=p.maghrib;kind="الإفطار / غروب الشمس"}
+ else{
+  const tomorrow=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())+86400000);
+  const tp=solarData(tomorrow,Number($("lat").value),Number($("lon").value),offset);
+  if(!tp){$("ramadanCountdown").textContent="موعد الصيام التالي غير متاح لهذا الموقع.";return}
+  next=1440+tp.fajr;kind="بدء الصيام / الفجر";
+ }
+ remaining=next-current;
+ $("ramadanCountdown").textContent=kind+" بعد "+Math.floor(remaining/60)+" ساعة و"+Math.floor(remaining%60)+" دقيقة";
+}
 function renderPrayer(){
  const offset=Number($("utcOffset").value);
  if(!Number.isFinite(offset)||offset< -12||offset>14){$("prayerStatus").textContent="أدخل UTC offset صحيح بين -12 و +14.";return}
@@ -272,6 +304,7 @@ function renderPrayer(){
  const ids=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
  if(!p){ids.forEach(id=>$("pt-"+id).textContent="N/A");$("nextPrayer").textContent="الموقع عالي العرض أو لا تتوفر زاوية شمسية لهذا اليوم";$("prayerStatus").textContent="تعذّر حساب بعض المواقيت فلكيًا عند خط العرض الحالي. لا تستخدم أوقاتًا تقديرية على أنها دقيقة.";return}
  ids.forEach(id=>$("pt-"+id).textContent=clockText(p[id]));
+ updateRamadan(p,now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60,now,offset);
  const prayers=[["الفجر",p.fajr],["الظهر",p.dhuhr],["العصر",p.asr],["المغرب",p.maghrib],["العشاء",p.isha]];
  const current=now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60;
  let upcoming=prayers.find(x=>x[1]>current);
