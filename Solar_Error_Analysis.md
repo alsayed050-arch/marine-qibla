@@ -2,41 +2,37 @@
 
 ## Summary
 
-The current Marine Qibla solar routine was compared with a separate Meeus-based solar-coordinate solver over 300 event rows (six locations, 25 dates, sunrise and sunset). The comparison is an offline algorithmic cross-check under matched sea-level and −0.833° apparent-sun assumptions; it is not a live USNO API or NOAA calculator data export.
+The current Marine Qibla solar routine was compared with a separate Meeus-based solar-coordinate solver over 300 event rows (six locations, 25 dates, sunrise and sunset). This is an offline algorithmic cross-check under matched sea-level and −0.833° apparent-sun assumptions, not a live USNO API or NOAA website export.
 
 ## Quantitative findings
 
-| Kuala Lumpur | 50 | 0 | 100.0% | -0.63 | 0.66 | 0 | 0 |
-| Cairo | 50 | 1 | 98.0% | -0.99 | 1.12 | 0 | 0 |
-| Sydney | 50 | 4 | 92.0% | -1.13 | 1.20 | 0 | 0 |
-| Tromso | 34 | 32 | 5.9% | -6.58 | 5.43 | 14 | 2 |
-| Maritime_NE_dateline | 50 | 0 | 100.0% | -0.69 | 0.67 | 0 | 0 |
-| Maritime_SE_dateline | 50 | 8 | 84.0% | -1.34 | 2.04 | 0 | 0 |
+| Kuala Lumpur | 50 | 0 | 100.0% | -0.81 | 0.66 | 0 | 0 |
+| Cairo | 50 | 13 | 74.0% | -1.45 | 1.61 | 0 | 0 |
+| Sydney | 50 | 8 | 84.0% | -1.40 | 1.66 | 0 | 0 |
+| Tromso | 34 | 34 | 0.0% | -17.49 | 8.61 | 12 | 4 |
+| Maritime_NE_dateline | 50 | 0 | 100.0% | -0.81 | 0.63 | 0 | 0 |
+| Maritime_SE_dateline | 50 | 20 | 60.0% | -1.46 | 2.31 | 0 | 0 |
 
-## Error patterns
+## Interpretation
 
-- **Kuala Lumpur:** all comparable events were within ±1 minute; maximum absolute difference was under 0.82 minute.
-- **Cairo:** 13 of 50 events exceeded ±1 minute; range −1.45 to +1.61 minutes.
-- **Sydney:** 8 of 50 events exceeded ±1 minute; range −1.40 to +1.66 minutes.
-- **Maritime NE dateline:** all comparable events were within ±1 minute.
-- **Maritime SE dateline:** 20 of 50 events exceeded ±1 minute; maximum positive difference +2.31 minutes.
-- **Tromsø:** 34 comparable events all exceeded ±1 minute; maximum absolute discrepancy 17.49 minutes. The app also missed events that the independent solver found in January 2026 and January 2028.
+- **Kuala Lumpur and Maritime NE dateline:** all comparable events met ±1 minute in this sample.
+- **Cairo, Sydney and Maritime SE dateline:** some events exceeded ±1 minute; consult row-level CSV for signed differences.
+- **Tromsø:** large errors and availability disagreements occurred near the polar seasonal threshold. Both solvers correctly return unavailable for the sampled polar-day/night dates when no apparent sunrise/sunset occurs.
 
 ## Likely causes
 
-1. The app uses a compact day-of-year Fourier approximation and one declination/equation-of-time pair for the day, rather than recomputing the solar coordinates at each event time.
-2. At higher latitudes, sunrise/sunset hour angle changes sharply with declination; small declination errors become large time errors.
-3. Near the polar-circle transition, the event-existence test is numerically sensitive. The app can report unavailable while a more complete ephemeris finds a short sunrise/sunset window.
-4. At southern maritime latitude, the observed errors show the compact approximation can exceed one minute even away from the polar region.
-5. Civil time-zone and date-boundary handling is a separate concern: the UI wraps event minutes into a clock value, so the adjacent-day relationship must be preserved in any audit/export.
+1. The app uses one equation-of-time and declination pair for the date rather than recomputing solar coordinates at each event time.
+2. Near high latitudes, the sunrise/sunset hour angle is highly sensitive to declination.
+3. Near the polar threshold, event-existence classification is numerically sensitive.
+4. Civil-time wrapping is separate from astronomical calculation; event day shifts must be retained in exports and display logic.
 
-## What this does not establish
+## Limitations
 
-- It does not establish observed sunrise/sunset at sea under variable pressure, temperature, humidity, wave state or ship motion.
-- It does not validate prayer-time angles, Asr, or religious timetables.
-- It does not establish the exact official USNO result for each row. A direct service output comparison remains a recommended second validation layer.
-- It does not justify a blanket minute correction.
+- No observed shipboard horizon or weather-specific refraction was modelled.
+- No prayer-angle or religious timetable validation was performed.
+- Direct USNO/NOAA service output for every row was not obtained; the reference is a separately implemented Meeus calculation documented against NOAA conventions.
+- No blanket minute correction is justified.
 
 ## Engineering decision
 
-Fail the global ±1-minute acceptance target. Preserve the frozen production algorithm for now; design and test a replacement separately. A full Meeus or NREL SPA implementation with iterative event solving and explicit polar status is the preferred next candidate. Keep the UI honest: no fabricated times when the solar event does not occur.
+Fail the global ±1-minute acceptance target. Preserve the frozen production algorithm for now; evaluate a full Meeus or NREL SPA implementation with iterative event solving, explicit polar status and date-aware output in a separate branch. Do not fabricate events when the Sun does not cross the apparent horizon.
