@@ -1,4 +1,4 @@
-const CACHE_NAME = "marine-qibla-validation-v8";
+const CACHE_NAME = "marine-qibla-mqval001-decoupled-v1";
 const APP_FILES = [
   "./",
   "./index.html",
