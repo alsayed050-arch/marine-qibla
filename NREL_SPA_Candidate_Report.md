@@ -35,6 +35,7 @@ The candidate's `spa_calculate` was executed directly from the fetched core sour
 
 - This is a comparison of the frozen app against an independently executed JavaScript port of NREL SPA, not a direct query to the official NREL calculator or USNO API.
 - NREL describes SPA's solar zenith/azimuth uncertainty as ±0.0003°. This is not a blanket guarantee of sunrise/sunset clock-time accuracy at high latitudes. The official SPA calculator describes rise/set output as approximately ±30 seconds.
+- **Code-level cause found for the 15 Jan 2026 Tromsø availability mismatch:** the current app's `solarData()` returns `null` when *any* of `fajrH`, `riseH`, or `asrH` is unavailable (and also when the selected Isha angle is unavailable). This all-or-nothing guard suppresses otherwise valid sunrise/sunset values when a twilight angle such as Fajr has no solution. NREL SPA independently returns sunrise and sunset for that date. This is a defect in event coupling, not evidence that sunrise/sunset themselves are absent.
 - The global ±1-minute acceptance criterion is not met. Differences are concentrated at Tromsø, where shallow horizon crossings amplify small solar-altitude differences. Event-availability disagreements at Tromsø must be investigated separately from clock-time error.
 - Fixed standard atmospheric assumptions do not reproduce actual sea-level pressure, temperature, humidity, refraction or horizon obstruction.
 - Direct USNO API responses and raw NREL calculator exports were not retrieved. Do not call this a direct USNO/NOAA validation.
