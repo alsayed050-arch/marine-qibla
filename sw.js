@@ -1,7 +1,8 @@
-const CACHE_NAME = "marine-qibla-mqval001-decoupled-v1";
+const CACHE_NAME = "marine-qibla-mqval001-suncalc-candidate-v1";
 const APP_FILES = [
   "./",
   "./index.html",
+  "./vendor/suncalc-solar.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
