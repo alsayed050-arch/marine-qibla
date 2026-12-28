@@ -255,6 +255,12 @@ function getTimes(date, lat, lng, height = 0, utcOffset) {
     return result;
 }
 
+function setTime(angle, riseName, setName) {
+    const existing = times.find(item => item[1] === riseName && item[2] === setName);
+    if (existing) existing[0] = angle;
+    else times.push([angle, riseName, setName]);
+}
+
 function getSolarDeclination(date) {
     return sunCoords(toDaysTT(toDays(date))).dec / rad;
 }
@@ -262,6 +268,7 @@ global.MarineSunCalc = {
     getPosition,
     getTimes,
     addTime,
+    setTime,
     getSolarDeclination,
     version: "2.1.4"
 };
