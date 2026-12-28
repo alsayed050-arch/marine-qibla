@@ -1,0 +1,301 @@
+location,latitude_deg,longitude_deg,date_local,utc_offset_hours,event,app_local_time,meeus_reference_local_time,app_utc_day_shift,reference_utc_day_shift,signed_difference_minutes,status
+Kuala Lumpur,3.141,101.687,2026-01-15,8,Sunrise,+0d 07:23,+0d 07:23,-1,-1,-0.2535,Available
+Kuala Lumpur,3.141,101.687,2026-01-15,8,Sunset,+0d 19:21,+0d 19:21,0,0,-0.6262,Available
+Kuala Lumpur,3.141,101.687,2026-02-15,8,Sunrise,+0d 07:27,+0d 07:27,-1,-1,0.0390,Available
+Kuala Lumpur,3.141,101.687,2026-02-15,8,Sunset,+0d 19:28,+0d 19:28,0,0,0.0636,Available
+Kuala Lumpur,3.141,101.687,2026-03-15,8,Sunrise,+0d 07:20,+0d 07:20,-1,-1,0.2968,Available
+Kuala Lumpur,3.141,101.687,2026-03-15,8,Sunset,+0d 19:26,+0d 19:25,0,0,0.5654,Available
+Kuala Lumpur,3.141,101.687,2026-04-15,8,Sunrise,+0d 07:08,+0d 07:08,-1,-1,-0.1829,Available
+Kuala Lumpur,3.141,101.687,2026-04-15,8,Sunset,+0d 19:19,+0d 19:19,0,0,0.0459,Available
+Kuala Lumpur,3.141,101.687,2026-05-15,8,Sunrise,+0d 07:02,+0d 07:02,-1,-1,-0.3109,Available
+Kuala Lumpur,3.141,101.687,2026-05-15,8,Sunset,+0d 19:17,+0d 19:17,0,0,-0.3297,Available
+Kuala Lumpur,3.141,101.687,2026-06-15,8,Sunrise,+0d 07:04,+0d 07:04,-1,-1,-0.1868,Available
+Kuala Lumpur,3.141,101.687,2026-06-15,8,Sunset,+0d 19:22,+0d 19:23,0,0,-0.3930,Available
+Kuala Lumpur,3.141,101.687,2026-07-15,8,Sunrise,+0d 07:10,+0d 07:11,-1,-1,-0.0642,Available
+Kuala Lumpur,3.141,101.687,2026-07-15,8,Sunset,+0d 19:28,+0d 19:28,0,0,-0.1523,Available
+Kuala Lumpur,3.141,101.687,2026-08-15,8,Sunrise,+0d 07:11,+0d 07:11,-1,-1,0.1126,Available
+Kuala Lumpur,3.141,101.687,2026-08-15,8,Sunset,+0d 19:25,+0d 19:24,0,0,0.3215,Available
+Kuala Lumpur,3.141,101.687,2026-09-15,8,Sunrise,+0d 07:05,+0d 07:05,-1,-1,-0.3814,Available
+Kuala Lumpur,3.141,101.687,2026-09-15,8,Sunset,+0d 19:13,+0d 19:13,0,0,-0.0033,Available
+Kuala Lumpur,3.141,101.687,2026-10-15,8,Sunrise,+0d 06:57,+0d 06:58,-1,-1,-0.4757,Available
+Kuala Lumpur,3.141,101.687,2026-10-15,8,Sunset,+0d 19:00,+0d 19:01,0,0,-0.2261,Available
+Kuala Lumpur,3.141,101.687,2026-11-15,8,Sunrise,+0d 06:59,+0d 06:58,-1,-1,0.5773,Available
+Kuala Lumpur,3.141,101.687,2026-11-15,8,Sunset,+0d 18:57,+0d 18:57,0,0,0.4165,Available
+Kuala Lumpur,3.141,101.687,2026-12-15,8,Sunrise,+0d 07:10,+0d 07:09,-1,-1,0.6573,Available
+Kuala Lumpur,3.141,101.687,2026-12-15,8,Sunset,+0d 19:07,+0d 19:06,0,0,0.1829,Available
+Kuala Lumpur,3.141,101.687,2028-01-15,8,Sunrise,+0d 07:23,+0d 07:23,-1,-1,-0.0994,Available
+Kuala Lumpur,3.141,101.687,2028-01-15,8,Sunset,+0d 19:21,+0d 19:21,0,0,-0.4418,Available
+Kuala Lumpur,3.141,101.687,2028-02-15,8,Sunrise,+0d 07:27,+0d 07:27,-1,-1,0.0043,Available
+Kuala Lumpur,3.141,101.687,2028-02-15,8,Sunset,+0d 19:28,+0d 19:28,0,0,0.0756,Available
+Kuala Lumpur,3.141,101.687,2028-03-15,8,Sunrise,+0d 07:20,+0d 07:20,-1,-1,0.1906,Available
+Kuala Lumpur,3.141,101.687,2028-03-15,8,Sunset,+0d 19:26,+0d 19:25,0,0,0.5092,Available
+Kuala Lumpur,3.141,101.687,2028-04-15,8,Sunrise,+0d 07:08,+0d 07:08,-1,-1,-0.2595,Available
+Kuala Lumpur,3.141,101.687,2028-04-15,8,Sunset,+0d 19:19,+0d 19:19,0,0,-0.0007,Available
+Kuala Lumpur,3.141,101.687,2028-05-15,8,Sunrise,+0d 07:02,+0d 07:02,-1,-1,-0.3190,Available
+Kuala Lumpur,3.141,101.687,2028-05-15,8,Sunset,+0d 19:17,+0d 19:17,0,0,-0.3277,Available
+Kuala Lumpur,3.141,101.687,2028-06-15,8,Sunrise,+0d 07:04,+0d 07:05,-1,-1,-0.1848,Available
+Kuala Lumpur,3.141,101.687,2028-06-15,8,Sunset,+0d 19:22,+0d 19:23,0,0,-0.3900,Available
+Kuala Lumpur,3.141,101.687,2028-07-15,8,Sunrise,+0d 07:11,+0d 07:11,-1,-1,-0.0725,Available
+Kuala Lumpur,3.141,101.687,2028-07-15,8,Sunset,+0d 19:28,+0d 19:28,0,0,-0.1507,Available
+Kuala Lumpur,3.141,101.687,2028-08-15,8,Sunrise,+0d 07:11,+0d 07:11,-1,-1,0.1237,Available
+Kuala Lumpur,3.141,101.687,2028-08-15,8,Sunset,+0d 19:25,+0d 19:24,0,0,0.3591,Available
+Kuala Lumpur,3.141,101.687,2028-09-15,8,Sunrise,+0d 07:04,+0d 07:05,-1,-1,-0.3297,Available
+Kuala Lumpur,3.141,101.687,2028-09-15,8,Sunset,+0d 19:13,+0d 19:12,0,0,0.0873,Available
+Kuala Lumpur,3.141,101.687,2028-10-15,8,Sunrise,+0d 06:57,+0d 06:58,-1,-1,-0.4249,Available
+Kuala Lumpur,3.141,101.687,2028-10-15,8,Sunset,+0d 19:00,+0d 19:00,0,0,-0.1318,Available
+Kuala Lumpur,3.141,101.687,2028-11-15,8,Sunrise,+0d 06:59,+0d 06:58,-1,-1,0.4998,Available
+Kuala Lumpur,3.141,101.687,2028-11-15,8,Sunset,+0d 18:57,+0d 18:57,0,0,0.3758,Available
+Kuala Lumpur,3.141,101.687,2028-12-15,8,Sunrise,+0d 07:10,+0d 07:10,-1,-1,0.4310,Available
+Kuala Lumpur,3.141,101.687,2028-12-15,8,Sunset,+0d 19:07,+0d 19:07,0,0,-0.0342,Available
+Kuala Lumpur,3.141,101.687,2028-02-29,8,Sunrise,+0d 07:25,+0d 07:24,-1,-1,0.1861,Available
+Kuala Lumpur,3.141,101.687,2028-02-29,8,Sunset,+0d 19:28,+0d 19:27,0,0,0.4114,Available
+Cairo,30.044,31.236,2026-01-15,2,Sunrise,+0d 06:52,+0d 06:52,0,0,-0.2966,Available
+Cairo,30.044,31.236,2026-01-15,2,Sunset,+0d 17:16,+0d 17:17,0,0,-0.9042,Available
+Cairo,30.044,31.236,2026-02-15,2,Sunrise,+0d 06:36,+0d 06:35,0,0,0.6076,Available
+Cairo,30.044,31.236,2026-02-15,2,Sunset,+0d 17:43,+0d 17:43,0,0,-0.3912,Available
+Cairo,30.044,31.236,2026-03-15,2,Sunrise,+0d 06:06,+0d 06:05,0,0,1.1202,Available
+Cairo,30.044,31.236,2026-03-15,2,Sunset,+0d 18:03,+0d 18:03,0,0,0.1058,Available
+Cairo,30.044,31.236,2026-04-15,2,Sunrise,+0d 05:29,+0d 05:29,0,0,0.6127,Available
+Cairo,30.044,31.236,2026-04-15,2,Sunset,+0d 18:21,+0d 18:22,0,0,-0.4197,Available
+Cairo,30.044,31.236,2026-05-15,2,Sunrise,+0d 05:02,+0d 05:02,0,0,0.1014,Available
+Cairo,30.044,31.236,2026-05-15,2,Sunset,+0d 18:40,+0d 18:41,0,0,-0.6827,Available
+Cairo,30.044,31.236,2026-06-15,2,Sunrise,+0d 04:53,+0d 04:53,0,0,-0.3504,Available
+Cairo,30.044,31.236,2026-06-15,2,Sunset,+0d 18:57,+0d 18:58,0,0,-0.4279,Available
+Cairo,30.044,31.236,2026-07-15,2,Sunrise,+0d 05:03,+0d 05:04,0,0,-0.4985,Available
+Cairo,30.044,31.236,2026-07-15,2,Sunset,+0d 18:58,+0d 18:58,0,0,0.1310,Available
+Cairo,30.044,31.236,2026-08-15,2,Sunrise,+0d 05:22,+0d 05:22,0,0,-0.2116,Available
+Cairo,30.044,31.236,2026-08-15,2,Sunset,+0d 18:38,+0d 18:37,0,0,0.7586,Available
+Cairo,30.044,31.236,2026-09-15,2,Sunrise,+0d 05:39,+0d 05:39,0,0,-0.6204,Available
+Cairo,30.044,31.236,2026-09-15,2,Sunset,+0d 18:02,+0d 18:02,0,0,0.5056,Available
+Cairo,30.044,31.236,2026-10-15,2,Sunrise,+0d 05:56,+0d 05:57,0,0,-0.7983,Available
+Cairo,30.044,31.236,2026-10-15,2,Sunset,+0d 17:25,+0d 17:25,0,0,0.2502,Available
+Cairo,30.044,31.236,2026-11-15,2,Sunrise,+0d 06:20,+0d 06:20,0,0,0.0672,Available
+Cairo,30.044,31.236,2026-11-15,2,Sunset,+0d 17:00,+0d 16:59,0,0,0.7103,Available
+Cairo,30.044,31.236,2026-12-15,2,Sunrise,+0d 06:43,+0d 06:43,0,0,0.0805,Available
+Cairo,30.044,31.236,2026-12-15,2,Sunset,+0d 16:57,+0d 16:57,0,0,0.2695,Available
+Cairo,30.044,31.236,2028-01-15,2,Sunrise,+0d 06:52,+0d 06:52,0,0,-0.3441,Available
+Cairo,30.044,31.236,2028-01-15,2,Sunset,+0d 17:16,+0d 17:16,0,0,-0.5243,Available
+Cairo,30.044,31.236,2028-02-15,2,Sunrise,+0d 06:36,+0d 06:36,0,0,0.2951,Available
+Cairo,30.044,31.236,2028-02-15,2,Sunset,+0d 17:43,+0d 17:43,0,0,-0.1079,Available
+Cairo,30.044,31.236,2028-03-15,2,Sunrise,+0d 06:06,+0d 06:05,0,0,0.7843,Available
+Cairo,30.044,31.236,2028-03-15,2,Sunset,+0d 18:03,+0d 18:03,0,0,0.2814,Available
+Cairo,30.044,31.236,2028-04-15,2,Sunrise,+0d 05:28,+0d 05:28,0,0,0.3798,Available
+Cairo,30.044,31.236,2028-04-15,2,Sunset,+0d 18:22,+0d 18:22,0,0,-0.3133,Available
+Cairo,30.044,31.236,2028-05-15,2,Sunrise,+0d 05:01,+0d 05:01,0,0,0.0170,Available
+Cairo,30.044,31.236,2028-05-15,2,Sunset,+0d 18:41,+0d 18:41,0,0,-0.6098,Available
+Cairo,30.044,31.236,2028-06-15,2,Sunrise,+0d 04:53,+0d 04:53,0,0,-0.3636,Available
+Cairo,30.044,31.236,2028-06-15,2,Sunset,+0d 18:57,+0d 18:58,0,0,-0.4117,Available
+Cairo,30.044,31.236,2028-07-15,2,Sunrise,+0d 05:04,+0d 05:04,0,0,-0.5322,Available
+Cairo,30.044,31.236,2028-07-15,2,Sunset,+0d 18:58,+0d 18:58,0,0,0.1615,Available
+Cairo,30.044,31.236,2028-08-15,2,Sunrise,+0d 05:22,+0d 05:23,0,0,-0.2976,Available
+Cairo,30.044,31.236,2028-08-15,2,Sunset,+0d 18:37,+0d 18:37,0,0,0.8976,Available
+Cairo,30.044,31.236,2028-09-15,2,Sunrise,+0d 05:39,+0d 05:40,0,0,-0.7495,Available
+Cairo,30.044,31.236,2028-09-15,2,Sunset,+0d 18:02,+0d 18:01,0,0,0.7775,Available
+Cairo,30.044,31.236,2028-10-15,2,Sunrise,+0d 05:56,+0d 05:57,0,0,-0.9914,Available
+Cairo,30.044,31.236,2028-10-15,2,Sunset,+0d 17:25,+0d 17:25,0,0,0.5839,Available
+Cairo,30.044,31.236,2028-11-15,2,Sunrise,+0d 06:20,+0d 06:20,0,0,-0.2470,Available
+Cairo,30.044,31.236,2028-11-15,2,Sunset,+0d 17:00,+0d 16:59,0,0,0.8996,Available
+Cairo,30.044,31.236,2028-12-15,2,Sunrise,+0d 06:43,+0d 06:44,0,0,-0.2041,Available
+Cairo,30.044,31.236,2028-12-15,2,Sunset,+0d 16:57,+0d 16:57,0,0,0.1095,Available
+Cairo,30.044,31.236,2028-02-29,2,Sunrise,+0d 06:23,+0d 06:22,0,0,0.6526,Available
+Cairo,30.044,31.236,2028-02-29,2,Sunset,+0d 17:53,+0d 17:53,0,0,0.2108,Available
+Sydney,-33.8688,151.2093,2026-01-15,11,Sunrise,+0d 05:59,+0d 05:59,-1,-1,-0.0228,Available
+Sydney,-33.8688,151.2093,2026-01-15,11,Sunset,+0d 20:09,+0d 20:09,0,0,-0.2340,Available
+Sydney,-33.8688,151.2093,2026-02-15,11,Sunrise,+0d 06:30,+0d 06:29,-1,-1,0.4612,Available
+Sydney,-33.8688,151.2093,2026-02-15,11,Sunset,+0d 19:49,+0d 19:48,0,0,0.6997,Available
+Sydney,-33.8688,151.2093,2026-03-15,11,Sunrise,+0d 06:54,+0d 06:53,-1,-1,0.8083,Available
+Sydney,-33.8688,151.2093,2026-03-15,11,Sunset,+0d 19:15,+0d 19:14,0,0,1.2035,Available
+Sydney,-33.8688,151.2093,2026-04-15,10,Sunrise,+0d 06:17,+0d 06:17,-1,-1,0.2510,Available
+Sydney,-33.8688,151.2093,2026-04-15,10,Sunset,+0d 17:34,+0d 17:33,0,0,0.6888,Available
+Sydney,-33.8688,151.2093,2026-05-15,10,Sunrise,+0d 06:39,+0d 06:39,-1,-1,-0.0053,Available
+Sydney,-33.8688,151.2093,2026-05-15,10,Sunset,+0d 17:03,+0d 17:03,0,0,0.1558,Available
+Sydney,-33.8688,151.2093,2026-06-15,10,Sunrise,+0d 06:58,+0d 06:58,-1,-1,-0.0672,Available
+Sydney,-33.8688,151.2093,2026-06-15,10,Sunset,+0d 16:53,+0d 16:53,0,0,-0.3451,Available
+Sydney,-33.8688,151.2093,2026-07-15,10,Sunrise,+0d 06:58,+0d 06:59,-1,-1,-0.2048,Available
+Sydney,-33.8688,151.2093,2026-07-15,10,Sunset,+0d 17:04,+0d 17:04,0,0,-0.5417,Available
+Sydney,-33.8688,151.2093,2026-08-15,10,Sunrise,+0d 06:35,+0d 06:35,-1,-1,-0.2512,Available
+Sydney,-33.8688,151.2093,2026-08-15,10,Sunset,+0d 17:25,+0d 17:25,0,0,-0.2808,Available
+Sydney,-33.8688,151.2093,2026-09-15,10,Sunrise,+0d 05:55,+0d 05:56,-1,-1,-0.7954,Available
+Sydney,-33.8688,151.2093,2026-09-15,10,Sunset,+0d 17:46,+0d 17:46,0,0,-0.7080,Available
+Sydney,-33.8688,151.2093,2026-10-15,11,Sunrise,+0d 06:14,+0d 06:15,-1,-1,-0.9201,Available
+Sydney,-33.8688,151.2093,2026-10-15,11,Sunset,+0d 19:07,+0d 19:08,0,0,-0.8901,Available
+Sydney,-33.8688,151.2093,2026-11-15,11,Sunrise,+0d 05:44,+0d 05:44,-1,-1,0.1316,Available
+Sydney,-33.8688,151.2093,2026-11-15,11,Sunset,+0d 19:36,+0d 19:36,0,0,0.0035,Available
+Sydney,-33.8688,151.2093,2026-12-15,11,Sunrise,+0d 05:39,+0d 05:38,-1,-1,0.5725,Available
+Sydney,-33.8688,151.2093,2026-12-15,11,Sunset,+0d 20:02,+0d 20:02,0,0,0.0604,Available
+Sydney,-33.8688,151.2093,2028-01-15,11,Sunrise,+0d 05:59,+0d 05:58,-1,-1,0.3966,Available
+Sydney,-33.8688,151.2093,2028-01-15,11,Sunset,+0d 20:09,+0d 20:09,0,0,-0.3255,Available
+Sydney,-33.8688,151.2093,2028-02-15,11,Sunrise,+0d 06:30,+0d 06:29,-1,-1,0.8023,Available
+Sydney,-33.8688,151.2093,2028-02-15,11,Sunset,+0d 19:49,+0d 19:49,0,0,0.3323,Available
+Sydney,-33.8688,151.2093,2028-03-15,11,Sunrise,+0d 06:55,+0d 06:54,-1,-1,1.0241,Available
+Sydney,-33.8688,151.2093,2028-03-15,11,Sunset,+0d 19:14,+0d 19:13,0,0,0.8255,Available
+Sydney,-33.8688,151.2093,2028-04-15,10,Sunrise,+0d 06:18,+0d 06:17,-1,-1,0.3830,Available
+Sydney,-33.8688,151.2093,2028-04-15,10,Sunset,+0d 17:33,+0d 17:32,0,0,0.4308,Available
+Sydney,-33.8688,151.2093,2028-05-15,10,Sunrise,+0d 06:40,+0d 06:40,-1,-1,0.0763,Available
+Sydney,-33.8688,151.2093,2028-05-15,10,Sunset,+0d 17:03,+0d 17:03,0,0,0.0605,Available
+Sydney,-33.8688,151.2093,2028-06-15,10,Sunrise,+0d 06:58,+0d 06:58,-1,-1,-0.0595,Available
+Sydney,-33.8688,151.2093,2028-06-15,10,Sunset,+0d 16:53,+0d 16:53,0,0,-0.3603,Available
+Sydney,-33.8688,151.2093,2028-07-15,10,Sunrise,+0d 06:58,+0d 06:58,-1,-1,-0.1836,Available
+Sydney,-33.8688,151.2093,2028-07-15,10,Sunset,+0d 17:04,+0d 17:04,0,0,-0.5798,Available
+Sydney,-33.8688,151.2093,2028-08-15,10,Sunrise,+0d 06:35,+0d 06:35,-1,-1,-0.1048,Available
+Sydney,-33.8688,151.2093,2028-08-15,10,Sunset,+0d 17:25,+0d 17:25,0,0,-0.3830,Available
+Sydney,-33.8688,151.2093,2028-09-15,10,Sunrise,+0d 05:55,+0d 05:56,-1,-1,-0.4936,Available
+Sydney,-33.8688,151.2093,2028-09-15,10,Sunset,+0d 17:46,+0d 17:47,0,0,-0.8686,Available
+Sydney,-33.8688,151.2093,2028-10-15,11,Sunrise,+0d 06:14,+0d 06:15,-1,-1,-0.5339,Available
+Sydney,-33.8688,151.2093,2028-10-15,11,Sunset,+0d 19:07,+0d 19:08,0,0,-1.1294,Available
+Sydney,-33.8688,151.2093,2028-11-15,11,Sunrise,+0d 05:44,+0d 05:44,-1,-1,0.3852,Available
+Sydney,-33.8688,151.2093,2028-11-15,11,Sunset,+0d 19:36,+0d 19:36,0,0,-0.3607,Available
+Sydney,-33.8688,151.2093,2028-12-15,11,Sunrise,+0d 05:39,+0d 05:38,-1,-1,0.4413,Available
+Sydney,-33.8688,151.2093,2028-12-15,11,Sunset,+0d 20:02,+0d 20:02,0,0,-0.2374,Available
+Sydney,-33.8688,151.2093,2028-02-29,11,Sunrise,+0d 06:43,+0d 06:42,-1,-1,1.0328,Available
+Sydney,-33.8688,151.2093,2028-02-29,11,Sunset,+0d 19:34,+0d 19:33,0,0,0.6911,Available
+Tromso,69.6492,18.9553,2026-01-15,1,Sunrise,,+0d 11:42,,0,,Availability disagreement
+Tromso,69.6492,18.9553,2026-01-15,1,Sunset,,+0d 12:05,,0,,Availability disagreement
+Tromso,69.6492,18.9553,2026-02-15,1,Sunrise,+0d 08:19,+0d 08:16,0,0,2.9362,Available
+Tromso,69.6492,18.9553,2026-02-15,1,Sunset,+0d 15:37,+0d 15:40,0,0,-2.7198,Available
+Tromso,69.6492,18.9553,2026-03-15,1,Sunrise,+0d 06:11,+0d 06:08,0,0,2.9840,Available
+Tromso,69.6492,18.9553,2026-03-15,1,Sunset,+0d 17:37,+0d 17:39,0,0,-1.7579,Available
+Tromso,69.6492,18.9553,2026-04-15,2,Sunrise,+0d 04:46,+0d 04:44,0,0,2.8462,Available
+Tromso,69.6492,18.9553,2026-04-15,2,Sunset,+0d 20:42,+0d 20:45,0,0,-2.6533,Available
+Tromso,69.6492,18.9553,2026-05-15,2,Sunrise,+0d 01:49,+0d 01:53,-1,-1,-3.9750,Available
+Tromso,69.6492,18.9553,2026-05-15,2,Sunset,+0d 23:31,+0d 23:38,0,0,-6.5816,Available
+Tromso,69.6492,18.9553,2026-06-15,2,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2026-06-15,2,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2026-07-15,2,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2026-07-15,2,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2026-08-15,2,Sunrise,+0d 03:41,+0d 03:44,0,0,-2.9574,Available
+Tromso,69.6492,18.9553,2026-08-15,2,Sunset,+0d 21:57,+0d 21:53,0,0,3.5044,Available
+Tromso,69.6492,18.9553,2026-09-15,2,Sunrise,+0d 05:54,+0d 05:56,0,0,-2.7271,Available
+Tromso,69.6492,18.9553,2026-09-15,2,Sunset,+0d 19:26,+0d 19:23,0,0,2.6123,Available
+Tromso,69.6492,18.9553,2026-10-15,1,Sunrise,+0d 06:51,+0d 06:54,0,0,-2.8845,Available
+Tromso,69.6492,18.9553,2026-10-15,1,Sunset,+0d 16:09,+0d 16:06,0,0,2.3364,Available
+Tromso,69.6492,18.9553,2026-11-15,1,Sunrise,+0d 09:21,+0d 09:23,0,0,-2.4338,Available
+Tromso,69.6492,18.9553,2026-11-15,1,Sunset,+0d 13:37,+0d 13:34,0,0,3.2112,Available
+Tromso,69.6492,18.9553,2026-12-15,1,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2026-12-15,1,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-01-15,1,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-01-15,1,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-02-15,1,Sunrise,+0d 08:20,+0d 08:19,0,0,1.2395,Available
+Tromso,69.6492,18.9553,2028-02-15,1,Sunset,+0d 15:37,+0d 15:38,0,0,-1.0522,Available
+Tromso,69.6492,18.9553,2028-03-15,1,Sunrise,+0d 06:07,+0d 06:05,0,0,1.7074,Available
+Tromso,69.6492,18.9553,2028-03-15,1,Sunset,+0d 17:40,+0d 17:41,0,0,-0.6416,Available
+Tromso,69.6492,18.9553,2028-04-15,2,Sunrise,+0d 04:43,+0d 04:41,0,0,1.8919,Available
+Tromso,69.6492,18.9553,2028-04-15,2,Sunset,+0d 20:46,+0d 20:47,0,0,-1.8254,Available
+Tromso,69.6492,18.9553,2028-05-15,2,Sunrise,+0d 01:43,+0d 01:48,-1,-1,-5.4640,Available
+Tromso,69.6492,18.9553,2028-05-15,2,Sunset,+0d 23:38,+0d 23:44,0,0,-5.8238,Available
+Tromso,69.6492,18.9553,2028-06-15,2,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-06-15,2,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-07-15,2,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-07-15,2,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-08-15,2,Sunrise,+0d 03:43,+0d 03:47,0,0,-3.6392,Available
+Tromso,69.6492,18.9553,2028-08-15,2,Sunset,+0d 21:55,+0d 21:50,0,0,4.2391,Available
+Tromso,69.6492,18.9553,2028-09-15,2,Sunrise,+0d 05:55,+0d 05:58,0,0,-3.6016,Available
+Tromso,69.6492,18.9553,2028-09-15,2,Sunset,+0d 19:24,+0d 19:21,0,0,3.6296,Available
+Tromso,69.6492,18.9553,2028-10-15,1,Sunrise,+0d 06:52,+0d 06:56,0,0,-4.1358,Available
+Tromso,69.6492,18.9553,2028-10-15,1,Sunset,+0d 16:08,+0d 16:04,0,0,3.7283,Available
+Tromso,69.6492,18.9553,2028-11-15,1,Sunrise,+0d 09:22,+0d 09:26,0,0,-4.7734,Available
+Tromso,69.6492,18.9553,2028-11-15,1,Sunset,+0d 13:36,+0d 13:31,0,0,5.4260,Available
+Tromso,69.6492,18.9553,2028-12-15,1,Sunrise,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-12-15,1,Sunset,,,,,,Unavailable in both
+Tromso,69.6492,18.9553,2028-02-29,1,Sunrise,+0d 07:15,+0d 07:14,0,0,1.5230,Available
+Tromso,69.6492,18.9553,2028-02-29,1,Sunset,+0d 16:39,+0d 16:40,0,0,-0.6596,Available
+Maritime_NE_dateline,10,179.5,2026-01-15,12,Sunrise,+0d 06:23,+0d 06:23,-1,-1,-0.2906,Available
+Maritime_NE_dateline,10,179.5,2026-01-15,12,Sunset,+0d 17:59,+0d 17:59,0,0,-0.6894,Available
+Maritime_NE_dateline,10,179.5,2026-02-15,12,Sunrise,+0d 06:22,+0d 06:22,-1,-1,-0.0305,Available
+Maritime_NE_dateline,10,179.5,2026-02-15,12,Sunset,+0d 18:10,+0d 18:10,0,0,-0.0412,Available
+Maritime_NE_dateline,10,179.5,2026-03-15,12,Sunrise,+0d 06:10,+0d 06:10,-1,-1,0.2113,Available
+Maritime_NE_dateline,10,179.5,2026-03-15,12,Sunset,+0d 18:13,+0d 18:13,0,0,0.4588,Available
+Maritime_NE_dateline,10,179.5,2026-04-15,12,Sunrise,+0d 05:52,+0d 05:52,-1,-1,-0.2553,Available
+Maritime_NE_dateline,10,179.5,2026-04-15,12,Sunset,+0d 18:12,+0d 18:12,0,0,-0.0614,Available
+Maritime_NE_dateline,10,179.5,2026-05-15,12,Sunrise,+0d 05:41,+0d 05:41,-1,-1,-0.3613,Available
+Maritime_NE_dateline,10,179.5,2026-05-15,12,Sunset,+0d 18:15,+0d 18:16,0,0,-0.4098,Available
+Maritime_NE_dateline,10,179.5,2026-06-15,12,Sunrise,+0d 05:41,+0d 05:41,-1,-1,-0.2063,Available
+Maritime_NE_dateline,10,179.5,2026-06-15,12,Sunset,+0d 18:23,+0d 18:24,0,0,-0.4008,Available
+Maritime_NE_dateline,10,179.5,2026-07-15,12,Sunrise,+0d 05:48,+0d 05:48,-1,-1,-0.0412,Available
+Maritime_NE_dateline,10,179.5,2026-07-15,12,Sunset,+0d 18:27,+0d 18:28,0,0,-0.0886,Available
+Maritime_NE_dateline,10,179.5,2026-08-15,12,Sunrise,+0d 05:53,+0d 05:53,-1,-1,0.1731,Available
+Maritime_NE_dateline,10,179.5,2026-08-15,12,Sunset,+0d 18:21,+0d 18:20,0,0,0.4216,Available
+Maritime_NE_dateline,10,179.5,2026-09-15,12,Sunrise,+0d 05:52,+0d 05:52,-1,-1,-0.3121,Available
+Maritime_NE_dateline,10,179.5,2026-09-15,12,Sunset,+0d 18:03,+0d 18:03,0,0,0.1146,Available
+Maritime_NE_dateline,10,179.5,2026-10-15,12,Sunrise,+0d 05:50,+0d 05:50,-1,-1,-0.4018,Available
+Maritime_NE_dateline,10,179.5,2026-10-15,12,Sunset,+0d 17:45,+0d 17:45,0,0,-0.1159,Available
+Maritime_NE_dateline,10,179.5,2026-11-15,12,Sunrise,+0d 05:57,+0d 05:56,-1,-1,0.6498,Available
+Maritime_NE_dateline,10,179.5,2026-11-15,12,Sunset,+0d 17:37,+0d 17:37,0,0,0.4837,Available
+Maritime_NE_dateline,10,179.5,2026-12-15,12,Sunrise,+0d 06:11,+0d 06:10,-1,-1,0.6708,Available
+Maritime_NE_dateline,10,179.5,2026-12-15,12,Sunset,+0d 17:43,+0d 17:43,0,0,0.2025,Available
+Maritime_NE_dateline,10,179.5,2028-01-15,12,Sunrise,+0d 06:23,+0d 06:23,-1,-1,-0.1793,Available
+Maritime_NE_dateline,10,179.5,2028-01-15,12,Sunset,+0d 17:59,+0d 17:59,0,0,-0.4606,Available
+Maritime_NE_dateline,10,179.5,2028-02-15,12,Sunrise,+0d 06:22,+0d 06:22,-1,-1,-0.1272,Available
+Maritime_NE_dateline,10,179.5,2028-02-15,12,Sunset,+0d 18:10,+0d 18:10,0,0,0.0333,Available
+Maritime_NE_dateline,10,179.5,2028-03-15,12,Sunrise,+0d 06:10,+0d 06:09,-1,-1,0.0513,Available
+Maritime_NE_dateline,10,179.5,2028-03-15,12,Sunset,+0d 18:13,+0d 18:13,0,0,0.4564,Available
+Maritime_NE_dateline,10,179.5,2028-04-15,12,Sunrise,+0d 05:52,+0d 05:52,-1,-1,-0.3667,Available
+Maritime_NE_dateline,10,179.5,2028-04-15,12,Sunset,+0d 18:12,+0d 18:12,0,0,-0.0728,Available
+Maritime_NE_dateline,10,179.5,2028-05-15,12,Sunrise,+0d 05:41,+0d 05:41,-1,-1,-0.3841,Available
+Maritime_NE_dateline,10,179.5,2028-05-15,12,Sunset,+0d 18:15,+0d 18:16,0,0,-0.3916,Available
+Maritime_NE_dateline,10,179.5,2028-06-15,12,Sunrise,+0d 05:41,+0d 05:41,-1,-1,-0.2052,Available
+Maritime_NE_dateline,10,179.5,2028-06-15,12,Sunset,+0d 18:23,+0d 18:24,0,0,-0.3949,Available
+Maritime_NE_dateline,10,179.5,2028-07-15,12,Sunrise,+0d 05:48,+0d 05:48,-1,-1,-0.0543,Available
+Maritime_NE_dateline,10,179.5,2028-07-15,12,Sunset,+0d 18:27,+0d 18:28,0,0,-0.0805,Available
+Maritime_NE_dateline,10,179.5,2028-08-15,12,Sunrise,+0d 05:53,+0d 05:53,-1,-1,0.1616,Available
+Maritime_NE_dateline,10,179.5,2028-08-15,12,Sunset,+0d 18:21,+0d 18:20,0,0,0.4824,Available
+Maritime_NE_dateline,10,179.5,2028-09-15,12,Sunrise,+0d 05:52,+0d 05:52,-1,-1,-0.3023,Available
+Maritime_NE_dateline,10,179.5,2028-09-15,12,Sunset,+0d 18:03,+0d 18:03,0,0,0.2472,Available
+Maritime_NE_dateline,10,179.5,2028-10-15,12,Sunrise,+0d 05:50,+0d 05:50,-1,-1,-0.4068,Available
+Maritime_NE_dateline,10,179.5,2028-10-15,12,Sunset,+0d 17:45,+0d 17:45,0,0,0.0339,Available
+Maritime_NE_dateline,10,179.5,2028-11-15,12,Sunrise,+0d 05:57,+0d 05:56,-1,-1,0.5185,Available
+Maritime_NE_dateline,10,179.5,2028-11-15,12,Sunset,+0d 17:37,+0d 17:37,0,0,0.4955,Available
+Maritime_NE_dateline,10,179.5,2028-12-15,12,Sunrise,+0d 06:11,+0d 06:10,-1,-1,0.4294,Available
+Maritime_NE_dateline,10,179.5,2028-12-15,12,Sunset,+0d 17:43,+0d 17:43,0,0,-0.0017,Available
+Maritime_NE_dateline,10,179.5,2028-02-29,12,Sunrise,+0d 06:17,+0d 06:17,-1,-1,0.0455,Available
+Maritime_NE_dateline,10,179.5,2028-02-29,12,Sunset,+0d 18:13,+0d 18:12,0,0,0.3650,Available
+Maritime_SE_dateline,-25,-179.5,2026-01-15,-12,Sunrise,+0d 05:21,+0d 05:22,0,0,-0.8506,Available
+Maritime_SE_dateline,-25,-179.5,2026-01-15,-12,Sunset,+0d 18:52,+0d 18:53,1,1,-0.2903,Available
+Maritime_SE_dateline,-25,-179.5,2026-02-15,-12,Sunrise,+0d 05:44,+0d 05:44,0,0,-0.3005,Available
+Maritime_SE_dateline,-25,-179.5,2026-02-15,-12,Sunset,+0d 18:41,+0d 18:39,1,1,1.2534,Available
+Maritime_SE_dateline,-25,-179.5,2026-03-15,-12,Sunrise,+0d 05:59,+0d 05:59,0,0,0.2028,Available
+Maritime_SE_dateline,-25,-179.5,2026-03-15,-12,Sunset,+0d 18:16,+0d 18:14,1,1,2.0443,Available
+Maritime_SE_dateline,-25,-179.5,2026-04-15,-12,Sunrise,+0d 06:12,+0d 06:13,0,0,-0.3134,Available
+Maritime_SE_dateline,-25,-179.5,2026-04-15,-12,Sunset,+0d 17:44,+0d 17:43,1,1,1.4286,Available
+Maritime_SE_dateline,-25,-179.5,2026-05-15,-12,Sunrise,+0d 06:26,+0d 06:27,0,0,-0.5962,Available
+Maritime_SE_dateline,-25,-179.5,2026-05-15,-12,Sunset,+0d 17:22,+0d 17:21,1,1,0.4896,Available
+Maritime_SE_dateline,-25,-179.5,2026-06-15,-12,Sunrise,+0d 06:40,+0d 06:41,0,0,-0.4190,Available
+Maritime_SE_dateline,-25,-179.5,2026-06-15,-12,Sunset,+0d 17:16,+0d 17:16,1,1,-0.4838,Available
+Maritime_SE_dateline,-25,-179.5,2026-07-15,-12,Sunrise,+0d 06:42,+0d 06:42,0,0,0.0599,Available
+Maritime_SE_dateline,-25,-179.5,2026-07-15,-12,Sunset,+0d 17:25,+0d 17:26,1,1,-0.8713,Available
+Maritime_SE_dateline,-25,-179.5,2026-08-15,-12,Sunrise,+0d 06:26,+0d 06:26,0,0,0.6553,Available
+Maritime_SE_dateline,-25,-179.5,2026-08-15,-12,Sunset,+0d 17:39,+0d 17:40,1,1,-0.5277,Available
+Maritime_SE_dateline,-25,-179.5,2026-09-15,-12,Sunrise,+0d 05:56,+0d 05:56,0,0,0.3944,Available
+Maritime_SE_dateline,-25,-179.5,2026-09-15,-12,Sunset,+0d 17:51,+0d 17:52,1,1,-0.8711,Available
+Maritime_SE_dateline,-25,-179.5,2026-10-15,-12,Sunrise,+0d 05:24,+0d 05:24,0,0,0.1531,Available
+Maritime_SE_dateline,-25,-179.5,2026-10-15,-12,Sunset,+0d 18:03,+0d 18:04,1,1,-1.1877,Available
+Maritime_SE_dateline,-25,-179.5,2026-11-15,-12,Sunrise,+0d 05:03,+0d 05:03,0,0,0.6531,Available
+Maritime_SE_dateline,-25,-179.5,2026-11-15,-12,Sunset,+0d 18:22,+0d 18:23,1,1,-0.5885,Available
+Maritime_SE_dateline,-25,-179.5,2026-12-15,-12,Sunrise,+0d 05:03,+0d 05:03,0,0,0.2529,Available
+Maritime_SE_dateline,-25,-179.5,2026-12-15,-12,Sunset,+0d 18:43,+0d 18:44,1,1,-0.4981,Available
+Maritime_SE_dateline,-25,-179.5,2028-01-15,-12,Sunrise,+0d 05:21,+0d 05:21,0,0,-0.5084,Available
+Maritime_SE_dateline,-25,-179.5,2028-01-15,-12,Sunset,+0d 18:52,+0d 18:53,1,1,-0.3121,Available
+Maritime_SE_dateline,-25,-179.5,2028-02-15,-12,Sunrise,+0d 05:44,+0d 05:44,0,0,-0.0713,Available
+Maritime_SE_dateline,-25,-179.5,2028-02-15,-12,Sunset,+0d 18:41,+0d 18:40,1,1,0.9868,Available
+Maritime_SE_dateline,-25,-179.5,2028-03-15,-12,Sunrise,+0d 06:00,+0d 05:59,0,0,0.3296,Available
+Maritime_SE_dateline,-25,-179.5,2028-03-15,-12,Sunset,+0d 18:15,+0d 18:13,1,1,1.7589,Available
+Maritime_SE_dateline,-25,-179.5,2028-04-15,-12,Sunrise,+0d 06:13,+0d 06:13,0,0,-0.2418,Available
+Maritime_SE_dateline,-25,-179.5,2028-04-15,-12,Sunset,+0d 17:43,+0d 17:42,1,1,1.2254,Available
+Maritime_SE_dateline,-25,-179.5,2028-05-15,-12,Sunrise,+0d 06:27,+0d 06:27,0,0,-0.5406,Available
+Maritime_SE_dateline,-25,-179.5,2028-05-15,-12,Sunset,+0d 17:21,+0d 17:21,1,1,0.4125,Available
+Maritime_SE_dateline,-25,-179.5,2028-06-15,-12,Sunrise,+0d 06:40,+0d 06:41,0,0,-0.4062,Available
+Maritime_SE_dateline,-25,-179.5,2028-06-15,-12,Sunset,+0d 17:16,+0d 17:16,1,1,-0.5024,Available
+Maritime_SE_dateline,-25,-179.5,2028-07-15,-12,Sunrise,+0d 06:42,+0d 06:42,0,0,0.0832,Available
+Maritime_SE_dateline,-25,-179.5,2028-07-15,-12,Sunset,+0d 17:25,+0d 17:26,1,1,-0.8997,Available
+Maritime_SE_dateline,-25,-179.5,2028-08-15,-12,Sunrise,+0d 06:26,+0d 06:25,0,0,0.7705,Available
+Maritime_SE_dateline,-25,-179.5,2028-08-15,-12,Sunset,+0d 17:40,+0d 17:40,1,1,-0.5882,Available
+Maritime_SE_dateline,-25,-179.5,2028-09-15,-12,Sunrise,+0d 05:56,+0d 05:55,0,0,0.6268,Available
+Maritime_SE_dateline,-25,-179.5,2028-09-15,-12,Sunset,+0d 17:51,+0d 17:52,1,1,-0.9611,Available
+Maritime_SE_dateline,-25,-179.5,2028-10-15,-12,Sunrise,+0d 05:24,+0d 05:24,0,0,0.4380,Available
+Maritime_SE_dateline,-25,-179.5,2028-10-15,-12,Sunset,+0d 18:03,+0d 18:04,1,1,-1.3357,Available
+Maritime_SE_dateline,-25,-179.5,2028-11-15,-12,Sunrise,+0d 05:03,+0d 05:03,0,0,0.7976,Available
+Maritime_SE_dateline,-25,-179.5,2028-11-15,-12,Sunset,+0d 18:22,+0d 18:23,1,1,-0.8601,Available
+Maritime_SE_dateline,-25,-179.5,2028-12-15,-12,Sunrise,+0d 05:03,+0d 05:03,0,0,0.0819,Available
+Maritime_SE_dateline,-25,-179.5,2028-12-15,-12,Sunset,+0d 18:43,+0d 18:44,1,1,-0.7645,Available
+Maritime_SE_dateline,-25,-179.5,2028-02-29,-12,Sunrise,+0d 05:52,+0d 05:52,0,0,0.2518,Available
+Maritime_SE_dateline,-25,-179.5,2028-02-29,-12,Sunset,+0d 18:30,+0d 18:28,1,1,1.5311,Available
