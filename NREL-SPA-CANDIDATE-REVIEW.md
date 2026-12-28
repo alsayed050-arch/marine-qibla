@@ -41,3 +41,8 @@ Candidate references:
 **Candidate executed as an independent cross-check against the existing 300-row matrix; not integrated into the app.** The candidate results are recorded in `NREL_SPA_Candidate_Results.csv` and `NREL_SPA_Candidate_Report.md`. This is not a direct USNO API or live NREL calculator export. The global ±1-minute criterion fails, driven mainly by Tromsø high-latitude differences and some event-availability disagreements.
 
 The production branch remains unchanged.
+
+
+## Follow-up code diagnosis
+
+An isolated execution of the candidate branch's modified `solarData()` on Tromsø 15 January 2026 shows that the current simplified solar routine itself returns `riseH = null` (sunrise and sunset unavailable) while Fajr and other prayer angles can remain finite. NREL SPA returns sunrise and sunset. Thus the high-latitude sunrise/sunset disagreement is in the horizon-crossing calculation, not solely caused by the all-or-nothing guard. The guard is still a separate defect because it hides otherwise valid event values whenever any one angle is unavailable.
