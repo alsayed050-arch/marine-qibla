@@ -48,3 +48,16 @@
 ## Reproducibility
 
 The exact source was fetched from `https://raw.githubusercontent.com/mourner/suncalc/master/index.js` and evaluated with only its ES export declarations adapted for the isolated test harness. The app reference rows came from `NREL_SPA_Candidate_Results.csv`. All event results and signed differences are in `SunCalc_Candidate_Results.csv`.
+
+## Initial prayer-angle API smoke test (not validation)
+
+SunCalc's custom altitude events were exercised with the app's existing depression-angle presets on four representative cases. This confirms the API can return custom twilight instants and preserve polar unavailability; it does not establish agreement with the current app or official prayer timetables.
+
+| Location/date | Sunrise | Fajr 19.5° | Fajr 18° | Fajr 18.5° | Sunset | Isha 17.5° | Isha 18° | Isha 19.5° |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Kuala Lumpur 2026-01-15 UTC+8 | 07:23 | 06:03 | 06:10 | 06:07 | 19:21 | 20:32 | 20:35 | 20:41 |
+| Cairo 2026-01-15 UTC+2 | 06:51 | 05:20 | 05:27 | 05:25 | 17:17 | 18:39 | 18:41 | 18:48 |
+| Tromsø 2026-01-15 UTC+1 | 11:29 | 05:56 | 06:13 | 06:08 | 12:18 | 17:28 | 17:34 | 17:51 |
+| Tromsø 2026-06-15 UTC+2 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+
+The app's existing preset values are being sampled as custom solar-altitude events only. The Umm al-Qura fixed-interval Isha rule, Ramadan manual adjustment, Shafi'i Asr shadow-factor calculation, Dhuhr offset, and next-prayer rollover still require separate implementation and validation. Do not integrate based on this smoke test.
