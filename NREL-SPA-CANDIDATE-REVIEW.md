@@ -46,3 +46,23 @@ The production branch remains unchanged.
 ## Follow-up code diagnosis
 
 An isolated execution of the candidate branch's modified `solarData()` on Tromsø 15 January 2026 shows that the current simplified solar routine itself returns `riseH = null` (sunrise and sunset unavailable) while Fajr and other prayer angles can remain finite. NREL SPA returns sunrise and sunset. Thus the high-latitude sunrise/sunset disagreement is in the horizon-crossing calculation, not solely caused by the all-or-nothing guard. The guard is still a separate defect because it hides otherwise valid event values whenever any one angle is unavailable.
+
+## Follow-up: reference access and redistribution review (2026-12-29)
+
+### Official USNO reference access
+
+The USNO API documentation confirms the `rstt/oneday` endpoint accepts a calendar date, decimal latitude/longitude (north/east positive), and an east-positive UTC offset. It returns rise, set and transit data and explicitly reports continuous-above/continuous-below-horizon conditions. The API supports years 1700–2100.
+
+A direct request for the Tromsø reference case (2026-01-15, 69.6492 N, 18.9553 E, UTC+1) was attempted through the available research interface but the API URL was inaccessible there. Therefore no raw USNO response has been obtained and no USNO comparison is claimed. This remains an open validation gate.
+
+### SPA package source and licensing
+
+The candidate package metadata identifies version 2.2.0. Its package license is MIT for the wrapper/build tooling, but its own LICENSE contains a separate NREL/Alliance third-party notice for the core `lib/spa.js` port. Any redistribution of the core must retain the complete applicable notice; do not treat the package's top-level MIT label as the sole license for the SPA core. NREL's official SPA page also requires developers to reference the algorithm and make its notice accessible to end users.
+
+The package README documents two important integration rules:
+- For rise/set, pass an explicit `YYYY-MM-DD` calendar-date string; a local JavaScript `Date` can silently resolve to the previous UTC date on devices in some time zones.
+- Genuine polar day/night produces unavailable rise/set values (`NaN` in the package API); callers must preserve that state and never wrap a sentinel into a clock time.
+
+### Current decision
+
+No production integration is authorized by this review. Before an SPA-backed offline candidate is built, preserve the full license notice and verify exact event-time semantics against the original NREL reference vectors. The direct USNO raw-response gate is still open. Keep the candidate isolated from `main`.
