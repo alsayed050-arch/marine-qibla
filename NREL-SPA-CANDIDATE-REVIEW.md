@@ -105,3 +105,13 @@ Detailed artifacts:
 - `SunCalc_Candidate_Report.md` — aggregate and per-location analysis.
 
 No production code was changed. Prayer-time event validation remains outstanding.
+
+## Reference-source follow-up and Asr smoke test (2026-12-29)
+
+The USNO documentation has been rechecked. It specifies the `/api/rstt/oneday` endpoint, east-positive time zones, decimal-degree coordinates, and explicit notes for continuous-above/below-horizon states. The separate USNO rise/set documentation explains that output is rounded to the nearest minute because local atmospheric conditions limit practical precision; it specifically warns that high-latitude rise/set can vary by several minutes. These details reinforce that sub-minute differences should not be overinterpreted and that Tromsø needs targeted reference checks.
+
+A direct live JSON request to the USNO endpoint remains inaccessible through the available research interface in this session. Therefore the SunCalc candidate has not been independently cross-validated against a raw USNO response for the Tromsø January cases. Do not label the current comparison as a USNO validation.
+
+A Shafi'i factor-1 Asr smoke test was also run for six sites on 2026-01-15. SunCalc's descending custom-altitude crossing produced times within about 0.6–1.34 minutes of the frozen app's approximate formula. This is only an API/implementation smoke test, not an authoritative validation, and no code was integrated.
+
+Latest artifact: `SunCalc_Candidate_Report.md`. Production `main/index.html` remains unchanged (blob SHA 73fa31083e9a3188a07d7fec72736cd5734115e7).
