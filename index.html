@@ -239,6 +239,7 @@ button:disabled{opacity:.45}
 </section>
 <div class="footer">MARINE QIBLA • TRUE NORTH • BRIDGE INSTRUMENT</div>
 </div></main>
+<script src="./vendor/suncalc-solar.js"></script>
 <script>
 const $=id=>document.getElementById(id),K={lat:21.422487,lon:39.826206},norm=x=>((x%360)+360)%360;
 function bearing(lat,lon){const p=lat*Math.PI/180,k=K.lat*Math.PI/180,dl=(K.lon-lon)*Math.PI/180;return norm(Math.atan2(Math.sin(dl),Math.cos(p)*Math.tan(k)-Math.sin(p)*Math.cos(dl))*180/Math.PI)}
@@ -256,34 +257,36 @@ $("calc").onclick=()=>{let lat=Number($("lat").value),lon=Number($("lon").value)
 const prayerMethods={egypt:{fajr:19.5,isha:17.5},mwl:{fajr:18,isha:17},umm:{fajr:18.5,isha:0},karachi:{fajr:18,isha:18},jakim:{fajr:18,isha:18}};
 function vesselNow(offset){return new Date(Date.now()+offset*3600000)}
 function solarData(date,lat,lon,offset){
- const start=Date.UTC(date.getUTCFullYear(),0,1),day=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-start)/86400000)+1;
- const daysInYear=(date.getUTCFullYear()%4===0&&(date.getUTCFullYear()%100!==0||date.getUTCFullYear()%400===0))?366:365;
- const g=2*Math.PI/daysInYear*(day-1);
- const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
- const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
- const phi=lat*Math.PI/180,solarNoon=720-4*lon-eq+offset*60;
- function eventMinutes(altitude,afternoon=false){
-  let h;
-  if(afternoon){const angle=Math.atan(1/(1+Math.tan(Math.abs(phi-dec))));altitude=angle}
-  const c=(Math.sin(altitude)-Math.sin(phi)*Math.sin(dec))/(Math.cos(phi)*Math.cos(dec));
-  if(!Number.isFinite(c)||c< -1||c>1)return null;
-  h=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI*4;
-  return h;
+ const method=prayerMethods[$("prayerMethod").value];
+ if(!method||!window.MarineSunCalc)return null;
+ const year=date.getUTCFullYear(),month=date.getUTCMonth(),day=date.getUTCDate();
+ const civilStart=Date.UTC(year,month,day);
+ const localNoon=new Date(civilStart+12*3600000-offset*3600000);
+ const engine=window.MarineSunCalc;
+ const asLocalMinutes=event=>event instanceof Date&&Number.isFinite(event.getTime())?(event.getTime()+offset*3600000-civilStart)/60000:null;
+ const fajrName="mqFajrRise",fajrSetName="mqFajrSet";
+ engine.setTime(-method.fajr,fajrName,fajrSetName);
+ if(method.isha){
+  engine.setTime(-method.isha,"mqIshaRise","mqIshaSet");
  }
- const fajrH=eventMinutes(-prayerMethods[$("prayerMethod").value].fajr*Math.PI/180);
- const riseH=eventMinutes(-0.833*Math.PI/180);
- const asrH=eventMinutes(0,true);
- const ishaAngle=prayerMethods[$("prayerMethod").value].isha;
- const ishaH=ishaAngle?eventMinutes(-ishaAngle*Math.PI/180):null;
- const sunrise=riseH===null?null:solarNoon-riseH,sunset=riseH===null?null:solarNoon+riseH;
+ let times=engine.getTimes(localNoon,lat,lon,0,offset*60);
+ const solarNoon=times.solarNoon;
+ const declination=engine.getSolarDeclination(solarNoon);
+ const phi=lat*Math.PI/180,dec=declination*Math.PI/180;
+ const asrAltitude=Math.atan(1/(1+Math.tan(Math.abs(phi-dec))))*180/Math.PI;
+ engine.setTime(asrAltitude,"mqAsrRise","mqAsrSet");
+ times=engine.getTimes(localNoon,lat,lon,0,offset*60);
+ const sunset=asLocalMinutes(times.sunset);
+ const fajr=asLocalMinutes(times[fajrName]);
+ const ishaAngle=method.isha;
  const ummExtra=$("ummRamadan").checked?120:90;
  return {
-  fajr:fajrH===null?null:solarNoon-fajrH,
-  dhuhr:solarNoon+2,
-  asr:asrH===null?null:solarNoon+asrH,
+  fajr,
+  sunrise:asLocalMinutes(times.sunrise),
+  dhuhr:asLocalMinutes(solarNoon)===null?null:asLocalMinutes(solarNoon)+2,
+  asr:asLocalMinutes(times.mqAsrSet),
   maghrib:sunset,
-  isha:ishaAngle?(ishaH===null?null:solarNoon+ishaH):(sunset===null?null:sunset+($("prayerMethod").value==="umm"?ummExtra:90)),
-  sunrise
+  isha:ishaAngle?asLocalMinutes(times.mqIshaSet):(sunset===null?null:sunset+($("prayerMethod").value==="umm"?ummExtra:90))
  };
 }
 function clockText(min){if(min===null||!Number.isFinite(min))return"—:—";let n=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
