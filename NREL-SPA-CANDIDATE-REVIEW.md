@@ -38,6 +38,6 @@ Candidate references:
 
 ## Current decision
 
-**Candidate identified; not yet integrated or independently executed in the Marine Qibla test harness.** The direct USNO API endpoint could not be retrieved in the current research environment, so no direct USNO comparison is claimed in this review. The existing 300-row MQ-VAL-001 dataset remains an independent Meeus cross-check, not a direct USNO data export.
+**Candidate executed as an independent cross-check against the existing 300-row matrix; not integrated into the app.** The candidate results are recorded in `NREL_SPA_Candidate_Results.csv` and `NREL_SPA_Candidate_Report.md`. This is not a direct USNO API or live NREL calculator export. The global ±1-minute criterion fails, driven mainly by Tromsø high-latitude differences and some event-availability disagreements.
 
 The production branch remains unchanged.
