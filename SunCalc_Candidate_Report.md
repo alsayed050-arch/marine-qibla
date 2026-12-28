@@ -61,3 +61,22 @@ SunCalc's custom altitude events were exercised with the app's existing depressi
 | Tromsø 2026-06-15 UTC+2 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
 
 The app's existing preset values are being sampled as custom solar-altitude events only. The Umm al-Qura fixed-interval Isha rule, Ramadan manual adjustment, Shafi'i Asr shadow-factor calculation, Dhuhr offset, and next-prayer rollover still require separate implementation and validation. Do not integrate based on this smoke test.
+
+## Initial Shafi'i Asr event smoke test (not validation)
+
+A first candidate implementation of the Shafi'i factor-1 altitude was exercised using SunCalc's custom altitude-event API. The event altitude was derived from the Sun's declination and latitude using:
+
+`h_asr = atan(1 / (1 + tan(|latitude - declination|)))`
+
+The afternoon/descending crossing (`asrSet`) was used, not the morning crossing. This was tested for 2026-01-15 at six representative matrix sites. The comparison below is against the frozen app's simplified equation, not an independent prayer-time authority.
+
+| Location | SunCalc Asr | Frozen app Asr | Approx. signed difference |
+|---|---:|---:|---:|
+| Kuala Lumpur | 16:46 | 16:46 | +0.77 min |
+| Cairo | 14:57 | 14:57 | +1.34 min |
+| Sydney | 16:49 | 16:49 | +0.60 min |
+| Tromsø | 12:00 | 12:02 | −1.17 min |
+| Maritime NE dateline | 15:30 | 15:30 | +0.77 min |
+| Maritime SE dateline | 15:32 | 15:31 | +1.26 min |
+
+This confirms the custom-angle API can produce a descending Asr crossing, but does not prove that this approximation matches an authoritative timetable. A complete Asr validation still needs an explicitly defined declination epoch, apparent/geometric altitude convention, and independent reference values. No Asr algorithm has been integrated into the app.
