@@ -66,3 +66,28 @@ The package README documents two important integration rules:
 ### Current decision
 
 No production integration is authorized by this review. Before an SPA-backed offline candidate is built, preserve the full license notice and verify exact event-time semantics against the original NREL reference vectors. The direct USNO raw-response gate is still open. Keep the candidate isolated from `main`.
+
+## Alternative engine review: SunCalc 2.1.x (2026-12-29)
+
+The official NREL SPA distribution page states that the supplied SPA software is for internal, noncommercial purposes only and shall not be redistributed; it also requires an application to reference the algorithm and make the notice accessible to end users. This is a material release constraint for a publicly hosted PWA. Do not bundle the official NREL C distribution or assume the third-party JavaScript port's MIT wrapper license resolves the separate core terms. Obtain written licensing clarification before any NREL-core redistribution.
+
+A more suitable open-source candidate for an offline public PWA is **SunCalc 2.1.x**:
+- Repository: https://github.com/mourner/suncalc
+- Current package metadata inspected: 2.1.4, dependency-free JavaScript.
+- License inspected: BSD 2-Clause; source and binary redistribution permitted subject to retaining the copyright, conditions and disclaimer.
+- The current README describes a Meeus-based precision-focused rewrite, validation against JPL Horizons and USNO, and typical sunrise/sunset timing errors around 15 seconds against whole-minute references.
+- Its `getTimes(date, lat, lng, height, utcOffset)` API accepts an explicit UTC offset in minutes and returns `null` when an event does not occur on that civil day.
+- Its day-selection documentation specifically addresses dates above 60° latitude where two events can occur near opposite civil-day boundaries, and anchors selection to the solar day containing local noon.
+- It is suitable for a local/offline build; do not load it from a CDN at runtime.
+
+These are upstream project claims and API/documentation findings, not yet independent validation of this app's required locations or prayer-time outputs. No SunCalc code has been integrated or run against the MQ-VAL-001 matrix in this commit.
+
+### Revised next experiment
+
+1. Create a separate SunCalc-based candidate implementation on this branch only.
+2. Compare its sunrise/sunset outputs against the existing SPA candidate CSV and, when accessible, direct USNO raw responses; retain exact date/offset/day-boundary semantics.
+3. Test Tromsø dates near seasonal transition and polar regimes, including cases with two crossings around civil-day boundaries.
+4. Extend comparison to custom Fajr/Isha depression angles and Shafi'i Asr using the SunCalc solar position/event solver; do not silently change the existing prayer method presets.
+5. Keep production `main` frozen until the complete matrix, reference evidence, and offline browser tests pass.
+
+No production code or production branch was changed by this alternative-engine review.
