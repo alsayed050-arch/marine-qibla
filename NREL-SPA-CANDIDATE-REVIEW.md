@@ -91,3 +91,17 @@ These are upstream project claims and API/documentation findings, not yet indepe
 5. Keep production `main` frozen until the complete matrix, reference evidence, and offline browser tests pass.
 
 No production code or production branch was changed by this alternative-engine review.
+
+## SunCalc candidate execution results (2026-12-29)
+
+SunCalc source was executed offline in an isolated JavaScript runtime against the full existing 300-row sunrise/sunset matrix. Per-row UTC offsets were taken from the matrix (including DST offsets for Sydney and Tromsø). The input instant was set to local noon on the requested date, converted to UTC, before calling `getTimes(..., utcOffsetMinutes)`; this avoids accidentally selecting the adjacent civil date.
+
+Aggregate: 284 comparable rows; 4 availability disagreements; 12 unavailable in both; 76 comparable rows differ from the frozen app by more than one minute; maximum absolute difference 17.52 min; mean absolute difference 1.20 min.
+
+Tromsø remains the critical region: four January availability disagreements (SunCalc finds sunrise/sunset, frozen app does not), and a maximum comparable difference of 17.52 minutes. Twelve Tromsø rows are unavailable in both engines in June/July/December. This is a candidate-vs-app comparison only, not independent truth validation.
+
+Detailed artifacts:
+- `SunCalc_Candidate_Results.csv` — all 300 rows with per-row offset, event availability and signed difference.
+- `SunCalc_Candidate_Report.md` — aggregate and per-location analysis.
+
+No production code was changed. Prayer-time event validation remains outstanding.
