@@ -275,10 +275,16 @@ function solarData(date,lat,lon,offset){
  const asrH=eventMinutes(0,true);
  const ishaAngle=prayerMethods[$("prayerMethod").value].isha;
  const ishaH=ishaAngle?eventMinutes(-ishaAngle*Math.PI/180):null;
- if([fajrH,riseH,asrH].some(x=>x===null)|| (ishaAngle&&ishaH===null))return null;
- const sunrise=solarNoon-riseH,sunset=solarNoon+riseH;
+ const sunrise=riseH===null?null:solarNoon-riseH,sunset=riseH===null?null:solarNoon+riseH;
  const ummExtra=$("ummRamadan").checked?120:90;
- return {fajr:solarNoon-fajrH,dhuhr:solarNoon+2,asr:solarNoon+asrH,maghrib:sunset,isha:ishaAngle?solarNoon+ishaH:sunset+($("prayerMethod").value==="umm"?ummExtra:90),sunrise};
+ return {
+  fajr:fajrH===null?null:solarNoon-fajrH,
+  dhuhr:solarNoon+2,
+  asr:asrH===null?null:solarNoon+asrH,
+  maghrib:sunset,
+  isha:ishaAngle?(ishaH===null?null:solarNoon+ishaH):(sunset===null?null:sunset+($("prayerMethod").value==="umm"?ummExtra:90)),
+  sunrise
+ };
 }
 function clockText(min){if(min===null||!Number.isFinite(min))return"—:—";let n=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
 
@@ -287,12 +293,12 @@ function updateRamadan(p,current,now,offset){
  $("fastStart").textContent=ramadanClock(p.fajr);
  $("iftarTime").textContent=ramadanClock(p.maghrib);
  let next,kind,remaining;
- if(current<p.fajr){next=p.fajr;kind="بدء الصيام / الفجر"}
- else if(current<p.maghrib){next=p.maghrib;kind="الإفطار / غروب الشمس"}
+ if(Number.isFinite(p.fajr)&&current<p.fajr){next=p.fajr;kind="بدء الصيام / الفجر"}
+ else if(Number.isFinite(p.maghrib)&&current<p.maghrib){next=p.maghrib;kind="الإفطار / غروب الشمس"}
  else{
   const tomorrow=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())+86400000);
   const tp=solarData(tomorrow,Number($("lat").value),Number($("lon").value),offset);
-  if(!tp){$("ramadanCountdown").textContent="موعد الصيام التالي غير متاح لهذا الموقع.";return}
+  if(!tp||!Number.isFinite(tp.fajr)){$("ramadanCountdown").textContent="موعد الفجر التالي غير متاح لهذا الموقع.";return}
   next=1440+tp.fajr;kind="بدء الصيام / الفجر";
  }
  remaining=next-current;
@@ -305,15 +311,16 @@ function renderPrayer(){
  const now=vesselNow(offset),date=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
  const p=solarData(date,Number($("lat").value),Number($("lon").value),offset);
  const ids=["fajr","sunrise","dhuhr","asr","maghrib","isha"];
- if(!p){ids.forEach(id=>$("pt-"+id).textContent="N/A");$("nextPrayer").textContent="الموقع عالي العرض أو لا تتوفر زاوية شمسية لهذا اليوم";$("prayerStatus").textContent="تعذّر حساب بعض المواقيت فلكيًا عند خط العرض الحالي. لا تستخدم أوقاتًا تقديرية على أنها دقيقة.";return}
+ if(!p){ids.forEach(id=>$("pt-"+id).textContent="N/A");$("nextPrayer").textContent="تعذّر حساب الموقع الشمسي";$("prayerStatus").textContent="تعذّر حساب البيانات الشمسية لهذا الموقع والتاريخ.";return}
  ids.forEach(id=>$("pt-"+id).textContent=clockText(p[id]));
- updateRamadan(p,now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60,now,offset);
- const prayers=[["الفجر",p.fajr],["الظهر",p.dhuhr],["العصر",p.asr],["المغرب",p.maghrib],["العشاء",p.isha]];
  const current=now.getUTCHours()*60+now.getUTCMinutes()+now.getUTCSeconds()/60;
+ updateRamadan(p,current,now,offset);
+ const prayers=[["الفجر",p.fajr],["الظهر",p.dhuhr],["العصر",p.asr],["المغرب",p.maghrib],["العشاء",p.isha]].filter(x=>Number.isFinite(x[1]));
  let upcoming=prayers.find(x=>x[1]>current);
  let label,mins;
  if(upcoming){label=upcoming[0];mins=upcoming[1]-current}
- else{const tomorrow=new Date(date.getTime()+86400000),next=solarData(tomorrow,Number($("lat").value),Number($("lon").value),offset);if(!next){$("nextPrayer").textContent="الموعد التالي غير متاح";return}label="الفجر";mins=1440-current+next.fajr}
+ else{const tomorrow=new Date(date.getTime()+86400000),next=solarData(tomorrow,Number($("lat").value),Number($("lon").value),offset);if(!next||!Number.isFinite(next.fajr)){$("nextPrayer").textContent="الفجر التالي غير متاح";return}label="الفجر";mins=1440-current+next.fajr}
+ if(!prayers.length){$("nextPrayer").textContent="لا توجد مواقيت صلاة متاحة لهذا التاريخ";return}
  $("nextPrayer").textContent="الصلاة القادمة: "+label+" • بعد "+Math.floor(mins/60)+" س "+Math.floor(mins%60)+" د";
  const methodNames={egypt:"Egyptian General Authority",mwl:"Muslim World League",umm:"Umm al-Qura",karachi:"Karachi",jakim:"JAKIM Malaysia reference angles"};
  $("prayerStatus").textContent="Offline astronomical estimate • "+methodNames[$("prayerMethod").value]+" • UTC"+(offset>=0?"+":"")+offset+" • Shafi’i Asr • no high-latitude adjustment. راجع التقويم الرسمي المحلي؛ هذه الأوقات غير معتمدة رسميًا.";
