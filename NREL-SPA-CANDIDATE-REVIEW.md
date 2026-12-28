@@ -115,3 +115,20 @@ A direct live JSON request to the USNO endpoint remains inaccessible through the
 A Shafi'i factor-1 Asr smoke test was also run for six sites on 2026-01-15. SunCalc's descending custom-altitude crossing produced times within about 0.6–1.34 minutes of the frozen app's approximate formula. This is only an API/implementation smoke test, not an authoritative validation, and no code was integrated.
 
 Latest artifact: `SunCalc_Candidate_Report.md`. Production `main/index.html` remains unchanged (blob SHA 73fa31083e9a3188a07d7fec72736cd5734115e7).
+
+
+## Full prayer-event matrix follow-up (2026-12-29)
+
+A full candidate-to-app comparison was added in `Prayer_Event_Candidate_Report.md` and `Prayer_Event_Candidate_Results.csv`.
+
+- 150 unique location/date/UTC-offset cases × 5 existing presets × 6 events = 4,500 event rows.
+- Events: Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha.
+- Dhuhr: all 150 cases per preset were within 1 minute of SunCalc transit +2 min; maximum absolute difference 0.95 min and mean 0.314 min.
+- Fajr: mean absolute difference 0.62–0.63 min; maximum 4.92–5.38 min; 21 comparable cases per preset exceeded 1 minute.
+- Asr: mean absolute difference 1.804 min; maximum 26.51 min; 60 comparable cases per preset exceeded 1 minute. The two availability disagreements were near high-latitude edge cases.
+- Sunrise/Maghrib: mean absolute differences 0.879/1.44 min; maximum 7.00/17.51 min, with two availability disagreements in each.
+- Isha angle presets: mean absolute difference 1.06–1.66 min depending on preset; the fixed Umm al-Qura interval naturally tracks the sunset difference.
+
+This is still a comparison of two implementations, not an independent truth test. SunCalc documents that its custom time API uses the ascending crossing for the morning name and descending crossing for the evening name, and that its returned times are absolute instants; the test used the explicit east-positive UTC offset and local-noon date selection. Its high-latitude documentation also warns that duplicate crossings can occur near opposite civil-day boundaries and that null/alwaysUp/alwaysDown must be preserved. See the upstream documentation: https://github.com/mourner/suncalc/blob/master/README.md.
+
+**Release decision unchanged:** the ±1-minute criterion is not established, and no source code was integrated. Direct raw USNO reference responses and browser/offline validation remain open gates.
