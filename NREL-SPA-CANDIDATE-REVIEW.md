@@ -137,3 +137,31 @@ This is still a comparison of two implementations, not an independent truth test
 ## Asr discrepancy diagnosis (2026-12-29)
 
 Added `Asr_Discrepancy_Diagnosis.md`. The largest Asr mismatches are Tromsø: about 26.5 min on 2026-01-15 and 13.8 min on 2026-02-15. The candidate harness uses the same Shafi'i factor-1 target-altitude formula on both sides and the descending SunCalc crossing. A targeted declination comparison shows the frozen app's low-order day-of-year approximation differs from SunCalc's Meeus-based declination by −11.79 arcmin at Tromsø on 15 Jan, −21.75 arcmin on 15 Feb, and +24.78 arcmin on 15 Sep 2026. The angular error is amplified in the Asr hour-angle solution at high latitude. This is a likely cause, not proof of the correct prayer time: SunCalc is still only a candidate and Asr requires a separately defined authoritative convention. No production patch is justified until independent solar-position and Asr references are obtained.
+
+
+## Offline SunCalc integration candidate (2026-12-29)
+
+A pinned **SunCalc 2.1.4 solar-only browser build** has now been added to this candidate branch:
+
+- `vendor/suncalc-solar.js` — solar-position and solar-event portion extracted from the exact upstream v2.1.4 source; Moon calculations omitted to reduce payload.
+- `vendor/SUNCALC-LICENSE.txt` — complete upstream BSD 2-Clause notice.
+- `index.html` — candidate-only prayer calculation now calls the local engine for sunrise, sunset, solar transit, custom Fajr/Isha depression angles, and the descending Shafi'i factor-1 Asr crossing.
+- `sw.js` — caches the local engine for offline use and uses a candidate-specific cache name.
+
+Implementation details:
+- The date passed to SunCalc is anchored to local civil noon, with the vessel's explicit east-positive UTC offset passed in minutes.
+- Event times are converted back to the vessel's civil-day minute count without relying on the device's local timezone.
+- Asr target altitude is recalculated from SunCalc's solar declination at the computed solar transit; the afternoon/descending crossing is used.
+- Umm al-Qura Isha remains the existing sunset +90 minutes rule, with the existing manual Ramadan +30 minute adjustment.
+- Missing crossings remain `null`; no polar event is converted into a fabricated clock time.
+- No external runtime network requests were added. The library is a local asset and is listed in the service-worker precache.
+
+**Validation status:** source and licence have been committed to the candidate branch, and the candidate page/service-worker references have been updated. This is an implementation step, not a passed test. The candidate has not yet completed browser execution, offline-install verification, the full 4,500-row event matrix using the integrated browser code, or raw USNO/JPL reference comparison. Do not merge or deploy to `main`.
+
+### Next test sequence
+1. Static syntax and missing-asset checks on the candidate branch.
+2. Run browser calculations for all 150 date/location/offset cases and five presets; compare integrated output with the standalone SunCalc harness.
+3. Explicitly test vessel offsets that cross UTC date boundaries, both dateline points, leap day, and Tromsø near polar transitions.
+4. Verify that the service worker installs and serves the engine offline after a clean cache.
+5. Compare sunrise/sunset/transit against exact USNO one-day responses where available; USNO's documented endpoint returns rise, set and transit, with continuous-above/below notes. Its rise/set reference is rounded to the nearest minute and high-latitude times can vary by several minutes, so use matched assumptions and do not interpret sub-minute differences as meaningful.
+6. Validate Asr separately against an explicitly specified independent factor-1 implementation. USNO rise/set data alone cannot validate Asr.
