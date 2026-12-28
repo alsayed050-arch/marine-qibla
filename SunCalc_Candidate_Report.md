@@ -1,0 +1,50 @@
+# MQ-VAL-001 — SunCalc candidate cross-check
+
+**Status:** Offline candidate comparison only; production unchanged.  
+**Candidate source:** SunCalc 2.1.x upstream `mourner/suncalc` `index.js`, executed directly from the fetched source in an isolated JavaScript runtime.  
+**Matrix:** Same 300 sunrise/sunset rows as the prior SPA comparison: six sites, 25 dates, including leap day 2028.  
+**Inputs:** exact per-row latitude, longitude and UTC offset taken from the existing test matrix; elevation 0 m; SunCalc `getTimes(date, lat, lng, 0, utcOffsetMinutes)`. Date input was deliberately constructed at local noon for the requested civil date and then converted to UTC, so the UTC offset does not select an adjacent day.
+
+## Aggregate comparison against frozen app
+
+| Metric | Result |
+|---|---:|
+| Total event rows | 300 |
+| Both app and SunCalc available | 284 |
+| Availability disagreements | 4 |
+| Unavailable in both | 12 |
+| Comparable rows with absolute difference > 1 minute | 76 |
+| Maximum absolute difference | 17.52 min |
+| Mean absolute difference | 1.20 min |
+
+## By location
+
+| Location | Comparable | >1 min | Max abs diff | Mean abs diff | Availability disagreements |
+|---|---:|---:|---:|---:|---:|
+| Kuala Lumpur | 50 | 1 | 1.03 min | 0.44 min | 0 |
+| Cairo | 50 | 14 | 1.98 min | 0.71 min | 0 |
+| Sydney | 50 | 5 | 1.70 min | 0.51 min | 0 |
+| Tromso | 34 | 34 | 17.52 min | 5.68 min | 4 |
+| Maritime_NE_dateline | 50 | 1 | 1.07 min | 0.39 min | 0 |
+| Maritime_SE_dateline | 50 | 21 | 2.42 min | 0.92 min | 0 |
+
+## Key observations
+
+- Kuala Lumpur, Cairo, Sydney and both dateline test points are broadly close to the frozen app. The global one-minute criterion is still not met; small differences over one minute remain, especially Cairo and the south-east dateline cases.
+- Tromsø is the critical failure region. SunCalc finds sunrise/sunset on 15 January 2026 and 15 January 2028 while the frozen app reports them unavailable. SunCalc reports genuine polar day on the June/July cases and polar night in December.
+- In Tromsø, the frozen app vs SunCalc difference reaches 17.52 minutes in the matrix. The existing simplified app formula is not acceptable for high-latitude sunrise/sunset.
+- The four availability disagreements are all Tromsø January cases. Twelve rows are unavailable in both engines (Tromsø June/July/December).
+- The matrix is a comparison against the frozen app, not an independent ground-truth test. It does not prove SunCalc is correct merely because it differs from the app.
+
+## Limitations and next gates
+
+1. This run tested only sunrise/sunset. It did not yet validate Fajr, Isha, Dhuhr or Asr.
+2. Direct raw USNO API responses were not available in this run. No direct USNO result is claimed.
+3. Need reference checks for the four Tromsø availability disagreements and near-grazing dates using USNO/JPL or reproducible authoritative outputs.
+4. Need extend SunCalc's custom altitude-event solver to prayer angles and validate Shafi'i Asr independently before integration.
+5. Keep the engine local/offline; no CDN/runtime network calls.
+6. Do not change `main`, Design D, method presets, or production cache until all acceptance tests pass.
+
+## Reproducibility
+
+The exact source was fetched from `https://raw.githubusercontent.com/mourner/suncalc/master/index.js` and evaluated with only its ES export declarations adapted for the isolated test harness. The app reference rows came from `NREL_SPA_Candidate_Results.csv`. All event results and signed differences are in `SunCalc_Candidate_Results.csv`.
