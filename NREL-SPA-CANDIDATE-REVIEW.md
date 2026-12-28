@@ -132,3 +132,8 @@ A full candidate-to-app comparison was added in `Prayer_Event_Candidate_Report.m
 This is still a comparison of two implementations, not an independent truth test. SunCalc documents that its custom time API uses the ascending crossing for the morning name and descending crossing for the evening name, and that its returned times are absolute instants; the test used the explicit east-positive UTC offset and local-noon date selection. Its high-latitude documentation also warns that duplicate crossings can occur near opposite civil-day boundaries and that null/alwaysUp/alwaysDown must be preserved. See the upstream documentation: https://github.com/mourner/suncalc/blob/master/README.md.
 
 **Release decision unchanged:** the ±1-minute criterion is not established, and no source code was integrated. Direct raw USNO reference responses and browser/offline validation remain open gates.
+
+
+## Asr discrepancy diagnosis (2026-12-29)
+
+Added `Asr_Discrepancy_Diagnosis.md`. The largest Asr mismatches are Tromsø: about 26.5 min on 2026-01-15 and 13.8 min on 2026-02-15. The candidate harness uses the same Shafi'i factor-1 target-altitude formula on both sides and the descending SunCalc crossing. A targeted declination comparison shows the frozen app's low-order day-of-year approximation differs from SunCalc's Meeus-based declination by −11.79 arcmin at Tromsø on 15 Jan, −21.75 arcmin on 15 Feb, and +24.78 arcmin on 15 Sep 2026. The angular error is amplified in the Asr hour-angle solution at high latitude. This is a likely cause, not proof of the correct prayer time: SunCalc is still only a candidate and Asr requires a separately defined authoritative convention. No production patch is justified until independent solar-position and Asr references are obtained.
