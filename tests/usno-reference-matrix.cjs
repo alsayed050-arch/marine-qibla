@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+(async () => {
 const rows = fs.readFileSync('SunCalc_Candidate_Results.csv','utf8').trim().split(/\r?\n/);
 const header = rows.shift().split(',');
 const idx = Object.fromEntries(header.map((x,i)=>[x,i]));
@@ -18,3 +19,4 @@ fs.writeFileSync('USNO_Reference_Results.csv',csv.join('\n')+'\n');
 const failed=results.filter(x=>x.error);const missing=results.filter(x=>!x.error&&(!x.rise||!x.set));
 console.log(JSON.stringify({total:results.length,successful:results.length-failed.length,failed:failed.length,missingRiseOrSet:missing.length,results},null,2));
 if(failed.length)process.exitCode=1;
+})();
