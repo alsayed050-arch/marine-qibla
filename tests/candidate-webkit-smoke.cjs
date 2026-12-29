@@ -6,7 +6,7 @@ const root = process.cwd();
 const mime = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.webmanifest':'application/manifest+json', '.png':'image/png', '.otf':'font/otf', '.ttf':'font/ttf' };
 const server = http.createServer((req,res)=>{
   const pathname = decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+  const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
   const file = path.resolve(root, relative);
   if (!file.startsWith(root + path.sep) && file !== path.join(root,'index.html')) { res.writeHead(403).end(); return; }
   fs.readFile(file,(err,data)=>{
@@ -33,13 +33,13 @@ const server = http.createServer((req,res)=>{
     await page.locator('#heading').fill('90');
     const qibla = await page.locator('#qibla').innerText();
     const gps = await page.locator('#gpsSummary').innerText();
-    if (!/\\d/.test(qibla) || !gps.includes('3.141')) throw new Error('Manual position/Qibla calculation failed: '+JSON.stringify({qibla,gps}));
+    if (!/[0-9]/.test(qibla) || !gps.includes('3.141')) throw new Error('Manual position/Qibla calculation failed: '+JSON.stringify({qibla,gps}));
     await page.locator('#utcOffset').fill('8');
     await page.locator('#utcOffset').dispatchEvent('change');
     await page.locator('#prayerMethod').selectOption('jakim');
     await page.waitForFunction(()=>document.querySelector('#pt-dhuhr').textContent !== '—:—');
     const prayer = await page.locator('#pt-dhuhr').innerText();
-    if (!/^\\d{2}:\\d{2}$/.test(prayer)) throw new Error('Dhuhr time not rendered: '+prayer);
+    if (!/^[0-9]{2}:[0-9]{2}$/.test(prayer)) throw new Error('Dhuhr time not rendered: '+prayer);
     const layout = await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
     if(layout.document>layout.viewport || layout.body>layout.viewport) throw new Error('Horizontal overflow on narrow viewport: '+JSON.stringify(layout));
     if(pageErrors.length) throw new Error('Browser page errors: '+pageErrors.join(' | '));
