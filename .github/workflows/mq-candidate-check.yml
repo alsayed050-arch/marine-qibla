@@ -24,3 +24,9 @@ jobs:
         run: node --check sw.js
       - name: Run 150-case, five-method solar matrix
         run: node tests/candidate-solar-smoke.cjs
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run real-browser and offline PWA smoke test
+        run: node tests/candidate-browser-smoke.cjs
