@@ -236,3 +236,42 @@ The same workflow also reran and passed the Chromium 412×915 test, including Se
 **Scope limitation:** Playwright's WebKit build is not branded Apple Safari and the Linux CI run is not a physical iPhone/iPad test. The mobile dimensions/touch configuration are emulated. This provides a useful cross-engine layout/calculation smoke test, not certification of Safari behavior or real-device performance. Playwright documents that its WebKit is built from upstream WebKit and can differ from Safari; closest Safari coverage requires macOS. See https://playwright.dev/docs/browsers and https://playwright.dev/docs/emulation.
 
 No production merge or deployment was made. The astronomical ±1-minute acceptance gate and independent raw USNO reference comparison remain open.
+
+
+## Direct USNO reference matrix and integrated-app comparison (2026-12-29)
+
+The candidate workflow now retrieves the official USNO `/api/rstt/oneday` response for all 150 unique date/location/offset cases in the frozen matrix. Retrieval completed with **150/150 successful responses**, zero request failures, and six Tromsø cases with no rise/set because USNO explicitly reported the Sun continuously above or below the horizon. The raw JSON and normalized CSV are preserved in the Actions artifact `mq-val-001-usno-reference`.
+
+The comparison was then strengthened to execute the actual candidate `solarData()` function, export its returned event values for every matrix case and all five prayer presets, and compare the integrated app's sunrise and Maghrib values against the corresponding raw USNO rise/set times. This is not merely the earlier isolated SunCalc API comparison.
+
+Verified run: https://github.com/alsayed050-arch/marine-qibla/actions/runs/52533550284 — **success**.
+
+| Site | Event | Cases | Available / comparable | Availability mismatches | >1 min | Max absolute difference | Mean absolute difference |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Kuala Lumpur | Sunrise | 25 | 25 | 0 | 0 | 0.507 min | 0.281 min |
+| Kuala Lumpur | Sunset | 25 | 25 | 0 | 0 | 0.525 min | 0.239 min |
+| Cairo | Sunrise | 25 | 25 | 0 | 0 | 0.504 min | 0.290 min |
+| Cairo | Sunset | 25 | 25 | 0 | 0 | 0.505 min | 0.243 min |
+| Sydney | Sunrise | 25 | 25 | 0 | 0 | 0.519 min | 0.272 min |
+| Sydney | Sunset | 25 | 25 | 0 | 0 | 0.487 min | 0.234 min |
+| Tromsø | Sunrise | 25 | 19 | 0 | 0 | 0.524 min | 0.252 min |
+| Tromsø | Sunset | 25 | 19 | 0 | 0 | 0.610 min | 0.279 min |
+| Maritime NE dateline | Sunrise | 25 | 25 | 0 | 0 | 0.491 min | 0.234 min |
+| Maritime NE dateline | Sunset | 25 | 25 | 0 | 0 | 0.534 min | 0.300 min |
+| Maritime SE dateline | Sunrise | 25 | 25 | 0 | 0 | 0.454 min | 0.244 min |
+| Maritime SE dateline | Sunset | 25 | 25 | 0 | 0 | 0.485 min | 0.224 min |
+
+**Result:** the integrated candidate app has zero availability mismatches against USNO and no sunrise/sunset difference greater than one minute in this 150-case matrix. All six unavailable Tromsø date cases are preserved as unavailable in both USNO and the app; they are not converted to fabricated clock times. The largest observed difference is 0.610 minute (36.6 seconds).
+
+USNO's one-day service provides rise, set, transit and civil twilight, and reports continuous-above/below-horizon conditions; it does not provide Fajr, Isha or Asr prayer times. USNO also cautions that high-latitude rise/set results are sensitive to refraction, observer height and horizon conditions. Therefore this result closes the direct-reference gate for the candidate's **sunrise/sunset implementation only**, under the tested sea-level/standard reference assumptions. It does not close the prayer-angle or Asr gate.
+
+The candidate CI also reran successfully: actual solarData matrix (150 cases × 5 presets), Chromium PWA/offline test, WebKit mobile smoke test, syntax checks, and USNO retrieval/comparison.
+
+### Remaining validation gates
+
+1. Independently validate Fajr/Isha depression-angle events. The USNO one-day API only exposes civil twilight, not arbitrary −17°, −18°, −18.5° or −19.5° crossings. Do not infer those prayer events from sunrise/sunset alone.
+2. Independently validate Shafi'i factor-1 Asr using a documented solar-altitude/declination reference. USNO's celestial-navigation API may provide the needed Sun altitude and declination at specified UT1 instants; its response schema is being probed before building a reproducible Asr comparison.
+3. Complete a physical Android/Samsung test and a real Apple Safari/iOS test. CI WebKit is not branded Safari and is not a physical device.
+4. Keep the candidate branch isolated. No production merge or deployment until the remaining gates are met and reviewed.
+
+Production `main` was rechecked at `2f2ed9adf73d9caeb732e1f120412a005b55c263` and remains unchanged.
