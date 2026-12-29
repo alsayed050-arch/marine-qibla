@@ -28,6 +28,8 @@ jobs:
         run: node tests/usno-reference-matrix.cjs
       - name: Compare app and SunCalc against direct USNO reference
         run: node tests/compare-usno-reference.cjs
+      - name: Compare actual integrated app solarData against USNO
+        run: node tests/compare-integrated-usno.cjs
       - name: Upload raw USNO reference responses and comparison
         if: always()
         uses: actions/upload-artifact@v4
@@ -39,6 +41,10 @@ jobs:
             USNO_Comparison_Detail.csv
             USNO_Comparison_Summary.csv
             USNO_Comparison_Report.json
+            Candidate_Integrated_SolarData.csv
+            USNO_Integrated_App_Detail.csv
+            USNO_Integrated_App_Summary.csv
+            USNO_Integrated_App_Report.json
           if-no-files-found: ignore
       - name: Install Playwright Chromium
         run: |
