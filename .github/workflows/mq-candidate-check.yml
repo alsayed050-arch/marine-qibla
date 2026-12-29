@@ -45,9 +45,14 @@ jobs:
             USNO_Integrated_App_Detail.csv
             USNO_Integrated_App_Summary.csv
             USNO_Integrated_App_Report.json
+            USNO_Asr_Detail.csv
+            USNO_Asr_Summary.json
           if-no-files-found: ignore
       - name: Probe USNO celestial-navigation API schema
         run: node tests/usno-celnav-probe.mjs
+      - name: Validate Shafi'i Asr against USNO celestial-navigation altitudes
+        timeout-minutes: 45
+        run: node tests/usno-asr-validation.mjs
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright
