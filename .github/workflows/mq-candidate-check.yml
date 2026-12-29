@@ -26,7 +26,9 @@ jobs:
         run: node tests/candidate-solar-smoke.cjs
       - name: Fetch direct USNO reference matrix (150 date/location cases)
         run: node tests/usno-reference-matrix.cjs
-      - name: Upload raw USNO reference responses
+      - name: Compare app and SunCalc against direct USNO reference
+        run: node tests/compare-usno-reference.cjs
+      - name: Upload raw USNO reference responses and comparison
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -34,6 +36,9 @@ jobs:
           path: |
             USNO_Reference_Results.json
             USNO_Reference_Results.csv
+            USNO_Comparison_Detail.csv
+            USNO_Comparison_Summary.csv
+            USNO_Comparison_Report.json
           if-no-files-found: ignore
       - name: Install Playwright Chromium
         run: |
