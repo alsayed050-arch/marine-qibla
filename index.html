@@ -271,10 +271,11 @@ function solarData(date,lat,lon,offset){
  }
  let times=engine.getTimes(localNoon,lat,lon,0,offset*60);
  const solarNoon=times.solarNoon;
- const declination=engine.getSolarDeclination(solarNoon);
- const phi=lat*Math.PI/180,dec=declination*Math.PI/180;
- const asrAltitude=Math.atan(1/(1+Math.tan(Math.abs(phi-dec))))*180/Math.PI;
- engine.setTime(asrAltitude,"mqAsrRise","mqAsrSet");
+ const solarNoonAltitude=solarNoon?engine.getPosition(solarNoon,lat,lon).altitude:null;
+ const declination=solarNoon?engine.getSolarDeclination(solarNoon):null;
+ const phi=lat*Math.PI/180,dec=declination===null?null:declination*Math.PI/180;
+ const asrAltitude=Number.isFinite(declination)&&Number.isFinite(solarNoonAltitude)&&solarNoonAltitude>0?Math.atan(1/(1+Math.tan(Math.abs(phi-dec))))*180/Math.PI:null;
+ if(asrAltitude!==null)engine.setTime(asrAltitude,"mqAsrRise","mqAsrSet");
  times=engine.getTimes(localNoon,lat,lon,0,offset*60);
  const sunset=asLocalMinutes(times.sunset);
  const fajr=asLocalMinutes(times[fajrName]);
@@ -284,7 +285,7 @@ function solarData(date,lat,lon,offset){
   fajr,
   sunrise:asLocalMinutes(times.sunrise),
   dhuhr:asLocalMinutes(solarNoon)===null?null:asLocalMinutes(solarNoon)+2,
-  asr:asLocalMinutes(times.mqAsrSet),
+  asr:asrAltitude===null?null:asLocalMinutes(times.mqAsrSet),
   maghrib:sunset,
   isha:ishaAngle?asLocalMinutes(times.mqIshaSet):(sunset===null?null:sunset+($("prayerMethod").value==="umm"?ummExtra:90))
  };
