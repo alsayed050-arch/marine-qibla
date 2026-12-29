@@ -41,9 +41,9 @@ const sites = {
   'Kuala Lumpur': [3.141, 101.687],
   'Cairo': [30.044, 31.236],
   'Sydney': [-33.8688, 151.2093],
-  'Tromsø': [69.6492, 18.9553],
-  'Maritime NE dateline': [10, 179.5],
-  'Maritime SE dateline': [-25, -179.5]
+  'Tromso': [69.6492, 18.9553],
+  'Maritime_NE_dateline': [10, 179.5],
+  'Maritime_SE_dateline': [-25, -179.5]
 };
 const methods = {
   Egypt: { fajr: 19.5, isha: 17.5 },
