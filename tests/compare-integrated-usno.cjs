@@ -1,0 +1,14 @@
+const fs=require('node:fs');
+const parseCsv=s=>{const [h,...ls]=s.trim().split(/\r?\n/);const keys=h.split(',');return ls.map(line=>{const a=line.split(',');return Object.fromEntries(keys.map((k,i)=>[k,a[i]]));});};
+const refs=JSON.parse(fs.readFileSync('USNO_Reference_Results.json','utf8'));
+const refMap=new Map(refs.map(r=>[[r.location,r.date].join('|'),r]));
+const rows=parseCsv(fs.readFileSync('Candidate_Integrated_SolarData.csv','utf8')).filter(r=>r.method==='Egypt'&&(r.event==='sunrise'||r.event==='maghrib'));
+const parseClock=s=>{if(!s)return null;const m=String(s).match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):null;};
+const detail=[];
+for(const r of rows){const ref=refMap.get([r.location,r.date].join('|'));const isRise=r.event==='sunrise';const reference=parseClock(isRise?ref?.rise:ref?.set);const actual=r.local_minutes===''?null:Number(r.local_minutes);detail.push({location:r.location,date:r.date,event:r.event,app_minutes:actual,usno_minutes:reference,app_status:actual===null?'unavailable':'available',usno_status:reference===null?'unavailable':'available',abs_difference_min:actual===null||reference===null?'':Number(Math.abs(actual-reference).toFixed(3))});}
+const locations=[...new Set(detail.map(r=>r.location))];const summary=[];let failures=[];
+for(const location of locations){for(const event of ['sunrise','maghrib']){const a=detail.filter(r=>r.location===location&&r.event===event);const comparable=a.filter(r=>r.abs_difference_min!=='');const mismatches=a.filter(r=>r.app_status!==r.usno_status);const over=comparable.filter(r=>r.abs_difference_min>1);summary.push({location,event,total:a.length,comparable:comparable.length,availability_mismatches:mismatches.length,over_1_min:over.length,max_abs_min:comparable.length?Math.max(...comparable.map(x=>x.abs_difference_min)):null,mean_abs_min:comparable.length?Number((comparable.reduce((s,x)=>s+x.abs_difference_min,0)/comparable.length).toFixed(3)):null});if(mismatches.length||over.length)failures.push({location,event,mismatches,over});}}
+const q=v=>v===null||v===undefined?'':'\"'+String(v).replaceAll('\"','\"\"')+'\"';const toCsv=a=>{const k=Object.keys(a[0]||{});return [k.join(','),...a.map(x=>k.map(y=>q(x[y])).join(','))].join('\n')+'\n';};
+fs.writeFileSync('USNO_Integrated_App_Detail.csv',toCsv(detail));fs.writeFileSync('USNO_Integrated_App_Summary.csv',toCsv(summary));
+const report={rows:detail.length,summary,failures};fs.writeFileSync('USNO_Integrated_App_Report.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+if(failures.length)process.exitCode=1;
