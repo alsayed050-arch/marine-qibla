@@ -52,7 +52,8 @@ const methods = {
   Karachi: { fajr: 18, isha: 18 },
   JAKIM: { fajr: 18, isha: 18 }
 };
-const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, nextDayIsha: 0, failures: [] };\nconst integratedRows = [];
+const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, nextDayIsha: 0, failures: [] };
+const integratedRows = [];
 const appFunction = html.match(/function solarData\(date,lat,lon,offset\)\{[\s\S]*?\n\}\nfunction clockText/);
 assert.ok(appFunction, 'actual app solarData function must be extractable');
 const appContext = {
@@ -83,7 +84,8 @@ for (const c of cases.values()) {
     appContext.selectedMethod = methodName === 'UmmAlQura' ? 'umm' : methodName.toLowerCase();
     const events = appContext.solarData(date, lat, lon, c.offset);
     assert.ok(events, 'app solarData must return event object');
-    for (const [event, value] of Object.entries(events)) {\n      integratedRows.push({ location:c.location, date:c.date, offset:c.offset, method:methodName, event, minutes:value===null?'':Number(value.toFixed(4)) });
+    for (const [event, value] of Object.entries(events)) {
+      integratedRows.push({ location:c.location, date:c.date, offset:c.offset, method:methodName, event, minutes:value===null?'':Number(value.toFixed(4)) });
       if (value === null) { stats.nullEvents++; continue; }
       if (!Number.isFinite(value) || value < 0 || (event === 'isha' ? value >= 1680 : value >= 1440)) {
         stats.failures.push({ location: c.location, date: c.date, offset: c.offset, method: methodName, event, value });
@@ -97,6 +99,8 @@ for (const c of cases.values()) {
   stats.cases++;
 }
 assert.deepEqual(stats.failures, [], 'actual app solarData events must be valid for the requested civil day; next-day Isha is allowed');
-const out=['location,date,utc_offset_hours,method,event,local_minutes',...integratedRows.map(r=>[r.location,r.date,r.offset,r.method,r.event,r.minutes].join(','))];\nfs.writeFileSync('Candidate_Integrated_SolarData.csv',out.join('
+const out=['location,date,utc_offset_hours,method,event,local_minutes',...integratedRows.map(r=>[r.location,r.date,r.offset,r.method,r.event,r.minutes].join(','))];
+fs.writeFileSync('Candidate_Integrated_SolarData.csv',out.join('
 ')+'
-');\nconsole.log(JSON.stringify({...stats, integratedRows:integratedRows.length, output:'Candidate_Integrated_SolarData.csv'}, null, 2));
+');
+console.log(JSON.stringify({...stats, integratedRows:integratedRows.length, output:'Candidate_Integrated_SolarData.csv'}, null, 2));
