@@ -46,6 +46,8 @@ jobs:
             USNO_Integrated_App_Summary.csv
             USNO_Integrated_App_Report.json
           if-no-files-found: ignore
+      - name: Probe USNO celestial-navigation API schema
+        run: node tests/usno-celnav-probe.mjs
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright
