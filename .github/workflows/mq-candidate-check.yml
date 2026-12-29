@@ -27,6 +27,8 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright
-          npx playwright install --with-deps chromium
-      - name: Run real-browser and offline PWA smoke test
+          npx playwright install --with-deps chromium webkit
+      - name: Run Chromium browser and offline PWA smoke test
         run: node tests/candidate-browser-smoke.cjs
+      - name: Run WebKit mobile-layout and calculation smoke test
+        run: node tests/candidate-webkit-smoke.cjs
