@@ -216,3 +216,23 @@ Observed browser output:
 - Browser page errors: 0; failed requests: 0.
 
 **Scope:** Chromium headless CI on a 412×915 viewport, not a physical Galaxy/Samsung browser test or iOS Safari/WebKit test. It verifies offline shell reload and engine availability, not every interactive feature while offline. Prayer-time astronomy is still not independently validated against raw USNO observations, and the ±1-minute acceptance target remains open. No production merge/deployment was made.
+
+
+## WebKit mobile viewport smoke test (2026-12-29)
+
+The first WebKit workflow attempt failed before launching the browser because the newly added test file contained over-escaped regular-expression literals. The failure was isolated to test-harness syntax; the application checks and Chromium test had already passed. The harness was corrected and rerun.
+
+Verified run: [GitHub Actions run 52531442127](https://github.com/alsayed050-arch/marine-qibla/actions/runs/52531442127), commit `1cd4ca8d66d19ddfea06b558f21c18089a835390` — **success**.
+
+WebKit output:
+- WebKit 27.2, Linux CI, mobile emulation at 390×844.
+- Manual Kuala Lumpur coordinates and Qibla calculation: PASS.
+- JAKIM preset selected; Dhuhr rendered as `13:17` in the CI runner's test clock context.
+- Horizontal overflow: NONE; document and body widths both 390 px.
+- Browser page errors: 0; failed requests: 0.
+
+The same workflow also reran and passed the Chromium 412×915 test, including Service Worker cache creation, precache verification, offline reload, and local solar engine availability.
+
+**Scope limitation:** Playwright's WebKit build is not branded Apple Safari and the Linux CI run is not a physical iPhone/iPad test. The mobile dimensions/touch configuration are emulated. This provides a useful cross-engine layout/calculation smoke test, not certification of Safari behavior or real-device performance. Playwright documents that its WebKit is built from upstream WebKit and can differ from Safari; closest Safari coverage requires macOS. See https://playwright.dev/docs/browsers and https://playwright.dev/docs/emulation.
+
+No production merge or deployment was made. The astronomical ±1-minute acceptance gate and independent raw USNO reference comparison remain open.
