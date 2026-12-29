@@ -53,42 +53,46 @@ const methods = {
   JAKIM: { fajr: 18, isha: 18 }
 };
 const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, nextDayIsha: 0, failures: [] };
+const appFunction = html.match(/function solarData\\(date,lat,lon,offset\\)\\{[\\s\\S]*?\\n\\}\\nfunction clockText/);
+assert.ok(appFunction, 'actual app solarData function must be extractable');
+const appContext = {
+  window: engineContext.window,
+  prayerMethods: {
+    egypt: { fajr: 19.5, isha: 17.5 },
+    mwl: { fajr: 18, isha: 17 },
+    umm: { fajr: 18.5, isha: 0 },
+    karachi: { fajr: 18, isha: 18 },
+    jakim: { fajr: 18, isha: 18 }
+  },
+  selectedMethod: 'egypt',
+  $: id => id === 'prayerMethod'
+    ? { value: appContext.selectedMethod }
+    : { checked: false }
+};
+vm.createContext(appContext);
+vm.runInContext(appFunction[0].replace(/\\nfunction clockText$/, '') + '\\nthis.solarData = solarData;', appContext, { timeout: 5000 });
 for (const c of cases.values()) {
   const coords = sites[c.location];
   assert.ok(coords, 'known site: ' + c.location);
   const [lat, lon] = coords;
   const [y, m, d] = c.date.split('-').map(Number);
-  const civilStart = Date.UTC(y, m - 1, d);
-  const localNoon = new Date(civilStart + 12 * 3600000 - c.offset * 3600000);
-  const localMin = event => event && typeof event.getTime === 'function' && Number.isFinite(event.getTime())
-    ? (event.getTime() + c.offset * 3600000 - civilStart) / 60000 : null;
-  for (const [methodName, method] of Object.entries(methods)) {
-    sun.setTime(-method.fajr, 'testFajrRise', 'testFajrSet');
-    if (method.isha) sun.setTime(-method.isha, 'testIshaRise', 'testIshaSet');
-    let times = sun.getTimes(localNoon, lat, lon, 0, c.offset * 60);
-    const dec = sun.getSolarDeclination(times.solarNoon) * Math.PI / 180;
-    const phi = lat * Math.PI / 180;
-    const asrAlt = Math.atan(1 / (1 + Math.tan(Math.abs(phi - dec)))) * 180 / Math.PI;
-    sun.setTime(asrAlt, 'testAsrRise', 'testAsrSet');
-    times = sun.getTimes(localNoon, lat, lon, 0, c.offset * 60);
-    const events = {
-      fajr: localMin(times.testFajrRise),
-      sunrise: localMin(times.sunrise),
-      dhuhr: localMin(times.solarNoon) === null ? null : localMin(times.solarNoon) + 2,
-      asr: localMin(times.testAsrSet),
-      maghrib: localMin(times.sunset),
-      isha: method.isha ? localMin(times.testIshaSet) :
-        (localMin(times.sunset) === null ? null : localMin(times.sunset) + 90)
-    };
+  const date = new Date(Date.UTC(y, m - 1, d));
+  for (const methodName of Object.keys(methods)) {
+    appContext.selectedMethod = methodName === 'UmmAlQura' ? 'umm' : methodName.toLowerCase();
+    const events = appContext.solarData(date, lat, lon, c.offset);
+    assert.ok(events, 'app solarData must return event object');
     for (const [event, value] of Object.entries(events)) {
       if (value === null) { stats.nullEvents++; continue; }
       if (!Number.isFinite(value) || value < 0 || (event === 'isha' ? value >= 1680 : value >= 1440)) {
         stats.failures.push({ location: c.location, date: c.date, offset: c.offset, method: methodName, event, value });
-      } else { stats.eventValues++; if (event === 'isha' && value >= 1440) stats.nextDayIsha++; }
+      } else {
+        stats.eventValues++;
+        if (event === 'isha' && value >= 1440) stats.nextDayIsha++;
+      }
     }
     stats.methodRuns++;
   }
   stats.cases++;
 }
-assert.deepEqual(stats.failures, [], 'all available local events must fall within their requested civil day');
+assert.deepEqual(stats.failures, [], 'actual app solarData events must be valid for the requested civil day; next-day Isha is allowed');
 console.log(JSON.stringify(stats, null, 2));
