@@ -20,5 +20,7 @@ jobs:
           node --check /tmp/mq-inline.js
       - name: Check bundled solar engine syntax
         run: node --check vendor/suncalc-solar.js
+      - name: Check service worker syntax
+        run: node --check sw.js
       - name: Run 150-case, five-method solar matrix
         run: node tests/candidate-solar-smoke.cjs
