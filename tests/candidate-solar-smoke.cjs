@@ -52,7 +52,7 @@ const methods = {
   Karachi: { fajr: 18, isha: 18 },
   JAKIM: { fajr: 18, isha: 18 }
 };
-const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, failures: [] };
+const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, nextDayIsha: 0, failures: [] };
 for (const c of cases.values()) {
   const coords = sites[c.location];
   assert.ok(coords, 'known site: ' + c.location);
@@ -82,9 +82,9 @@ for (const c of cases.values()) {
     };
     for (const [event, value] of Object.entries(events)) {
       if (value === null) { stats.nullEvents++; continue; }
-      if (!Number.isFinite(value) || value < 0 || value >= 1440) {
+      if (!Number.isFinite(value) || value < 0 || (event === 'isha' ? value >= 1680 : value >= 1440)) {
         stats.failures.push({ location: c.location, date: c.date, offset: c.offset, method: methodName, event, value });
-      } else stats.eventValues++;
+      } else { stats.eventValues++; if (event === 'isha' && value >= 1440) stats.nextDayIsha++; }
     }
     stats.methodRuns++;
   }
