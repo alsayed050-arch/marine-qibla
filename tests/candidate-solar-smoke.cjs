@@ -60,7 +60,7 @@ for (const c of cases.values()) {
   const [y, m, d] = c.date.split('-').map(Number);
   const civilStart = Date.UTC(y, m - 1, d);
   const localNoon = new Date(civilStart + 12 * 3600000 - c.offset * 3600000);
-  const localMin = event => event instanceof Date && Number.isFinite(event.getTime())
+  const localMin = event => event && typeof event.getTime === 'function' && Number.isFinite(event.getTime())
     ? (event.getTime() + c.offset * 3600000 - civilStart) / 60000 : null;
   for (const [methodName, method] of Object.entries(methods)) {
     sun.setTime(-method.fajr, 'testFajrRise', 'testFajrSet');
