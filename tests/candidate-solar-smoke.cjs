@@ -100,7 +100,5 @@ for (const c of cases.values()) {
 }
 assert.deepEqual(stats.failures, [], 'actual app solarData events must be valid for the requested civil day; next-day Isha is allowed');
 const out=['location,date,utc_offset_hours,method,event,local_minutes',...integratedRows.map(r=>[r.location,r.date,r.offset,r.method,r.event,r.minutes].join(','))];
-fs.writeFileSync('Candidate_Integrated_SolarData.csv',out.join('
-')+'
-');
+fs.writeFileSync('Candidate_Integrated_SolarData.csv',out.join('\n')+'\n');
 console.log(JSON.stringify({...stats, integratedRows:integratedRows.length, output:'Candidate_Integrated_SolarData.csv'}, null, 2));
