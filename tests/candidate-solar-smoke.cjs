@@ -53,7 +53,7 @@ const methods = {
   JAKIM: { fajr: 18, isha: 18 }
 };
 const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, nextDayIsha: 0, failures: [] };
-const appFunction = html.match(/function solarData\\(date,lat,lon,offset\\)\\{[\\s\\S]*?\\n\\}\\nfunction clockText/);
+const appFunction = html.match(/function solarData\(date,lat,lon,offset\)\{[\s\S]*?\n\}\nfunction clockText/);
 assert.ok(appFunction, 'actual app solarData function must be extractable');
 const appContext = {
   window: engineContext.window,
@@ -70,7 +70,7 @@ const appContext = {
     : { checked: false }
 };
 vm.createContext(appContext);
-vm.runInContext(appFunction[0].replace(/\\nfunction clockText$/, '') + '\\nthis.solarData = solarData;', appContext, { timeout: 5000 });
+vm.runInContext(appFunction[0].replace(/\nfunction clockText$/, '') + '\nthis.solarData = solarData;', appContext, { timeout: 5000 });
 for (const c of cases.values()) {
   const coords = sites[c.location];
   assert.ok(coords, 'known site: ' + c.location);
