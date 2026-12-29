@@ -199,3 +199,20 @@ Verified run: [GitHub Actions run 52488449173](https://github.com/alsayed050-arc
 - Inline app JS, vendor engine JS and service-worker JS syntax checks passed.
 
 This improves confidence in the app's solar calculation function across the matrix, but it remains a Node VM execution with a minimal selector stub. It does not exercise browser DOM rendering, geolocation, real service-worker installation/cache behavior, or a device's offline launch. Nor is it an independent astronomical truth test: the ±1-minute criterion and raw USNO reference comparison remain unproven. Do not deploy or merge to production.
+
+
+## Chromium browser and offline PWA smoke test (2026-12-29)
+
+Added a Playwright Chromium CI test that serves the candidate locally over HTTP and exercises the actual page at a 412×915 mobile viewport. The test enters Kuala Lumpur coordinates, calculates Qibla, changes gyro heading, selects JAKIM and confirms a Dhuhr time is rendered, waits for Service Worker installation, checks the candidate cache and all precached shell assets, then disables network and reloads the page.
+
+Verified run: [GitHub Actions run 52495017300](https://github.com/alsayed050-arch/marine-qibla/actions/runs/52495017300), workflow commit `624f846f40811658cb6a7eaf6a0b087ede64c5ef` — **success**.
+
+Observed browser output:
+- Manual Qibla calculation: PASS.
+- JAKIM prayer method: PASS; Dhuhr rendered as `13:17` in the CI runner's test clock context.
+- Service Worker cache `marine-qibla-mqval001-suncalc-candidate-v1`: created.
+- Precache verified: app root, index, solar engine, manifest, three app icons and five font files.
+- Offline reload: PASS; page title and local solar engine remained available.
+- Browser page errors: 0; failed requests: 0.
+
+**Scope:** Chromium headless CI on a 412×915 viewport, not a physical Galaxy/Samsung browser test or iOS Safari/WebKit test. It verifies offline shell reload and engine availability, not every interactive feature while offline. Prayer-time astronomy is still not independently validated against raw USNO observations, and the ±1-minute acceptance target remains open. No production merge/deployment was made.
