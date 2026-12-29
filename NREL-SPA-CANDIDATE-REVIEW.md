@@ -165,3 +165,22 @@ Implementation details:
 4. Verify that the service worker installs and serves the engine offline after a clean cache.
 5. Compare sunrise/sunset/transit against exact USNO one-day responses where available; USNO's documented endpoint returns rise, set and transit, with continuous-above/below notes. Its rise/set reference is rounded to the nearest minute and high-latitude times can vary by several minutes, so use matched assumptions and do not interpret sub-minute differences as meaningful.
 6. Validate Asr separately against an explicitly specified independent factor-1 implementation. USNO rise/set data alone cannot validate Asr.
+
+
+## Candidate CI smoke-test correction and result (2026-12-29)
+
+The first passing CI run was not a meaningful event-calculation test: the test harness used `instanceof Date` across a Node VM boundary, so valid Date objects created inside the isolated engine were misclassified as unavailable. The run reported 0 event values and 4,500 nulls. This was identified by inspecting the raw Actions log, not accepted as a valid pass.
+
+The harness was corrected to recognize finite date-like values by their `getTime()` method. A second issue was then exposed correctly: Umm al-Qura Isha can occur after midnight at high latitudes. The smoke test now permits a next-civil-day Isha (and counts it explicitly) while requiring the other events to remain within the requested civil day. The CI workflow also now checks `sw.js` syntax.
+
+Corrected run: [GitHub Actions run 52488121038](https://github.com/alsayed050-arch/marine-qibla/actions/runs/52488121038), commit `d485125afeff33d684d8c05425a53b14b3e66ef8` — **success**.
+
+- 150 unique date/location/offset cases.
+- 750 method runs (five presets per case).
+- 4,328 finite event values.
+- 172 unavailable events preserved as null.
+- 2 valid next-day Isha values (Tromsø, May 2026 and May 2028).
+- 0 out-of-range or non-finite event failures.
+- Application inline JS, bundled solar engine, and service worker syntax checks all passed.
+
+**Scope limitation:** this is still a Node smoke test of the standalone SunCalc engine and a mirrored event-conversion calculation. It does not execute the browser page's actual `solarData()` function, DOM rendering, service-worker installation, or offline behavior. It is not a ground-truth astronomical validation and does not establish the ±1-minute acceptance criterion. Direct USNO raw responses and real browser/offline tests remain open gates. Keep the production branch unchanged.
