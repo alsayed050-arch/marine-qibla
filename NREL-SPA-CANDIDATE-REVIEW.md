@@ -184,3 +184,18 @@ Corrected run: [GitHub Actions run 52488121038](https://github.com/alsayed050-ar
 - Application inline JS, bundled solar engine, and service worker syntax checks all passed.
 
 **Scope limitation:** this is still a Node smoke test of the standalone SunCalc engine and a mirrored event-conversion calculation. It does not execute the browser page's actual `solarData()` function, DOM rendering, service-worker installation, or offline behavior. It is not a ground-truth astronomical validation and does not establish the ±1-minute acceptance criterion. Direct USNO raw responses and real browser/offline tests remain open gates. Keep the production branch unchanged.
+
+
+## Actual app solarData matrix execution (2026-12-29)
+
+The smoke test was strengthened again to extract and execute the actual `solarData()` function from the candidate `index.html`, rather than only mirroring its calculations. The SunCalc engine and extracted function are now evaluated in the same JavaScript realm, matching the browser's Date identity semantics. The harness executes all 150 date/location/offset cases across all five presets.
+
+Verified run: [GitHub Actions run 52488449173](https://github.com/alsayed050-arch/marine-qibla/actions/runs/52488449173), commit `892da58de09b35b6180aaf9a22e0ce3237d96a02` — **success**.
+
+- 150 cases; 750 actual `solarData()` invocations.
+- 4,328 finite event values; 172 null/unavailable events.
+- 2 next-day Isha values preserved (Tromsø May 2026 and May 2028).
+- 0 non-finite or out-of-range event failures.
+- Inline app JS, vendor engine JS and service-worker JS syntax checks passed.
+
+This improves confidence in the app's solar calculation function across the matrix, but it remains a Node VM execution with a minimal selector stub. It does not exercise browser DOM rendering, geolocation, real service-worker installation/cache behavior, or a device's offline launch. Nor is it an independent astronomical truth test: the ±1-minute criterion and raw USNO reference comparison remain unproven. Do not deploy or merge to production.
