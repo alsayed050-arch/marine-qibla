@@ -56,7 +56,7 @@ const stats = { cases: 0, methodRuns: 0, eventValues: 0, nullEvents: 0, nextDayI
 const appFunction = html.match(/function solarData\(date,lat,lon,offset\)\{[\s\S]*?\n\}\nfunction clockText/);
 assert.ok(appFunction, 'actual app solarData function must be extractable');
 const appContext = {
-  window: engineContext.window,
+  window: {},
   prayerMethods: {
     egypt: { fajr: 19.5, isha: 17.5 },
     mwl: { fajr: 18, isha: 17 },
@@ -70,6 +70,8 @@ const appContext = {
     : { checked: false }
 };
 vm.createContext(appContext);
+vm.runInContext(fs.readFileSync('vendor/suncalc-solar.js', 'utf8'), appContext, { timeout: 5000 });
+assert.ok(appContext.window.MarineSunCalc, 'SunCalc must load in the same realm as app solarData');
 vm.runInContext(appFunction[0].replace(/\nfunction clockText$/, '') + '\nthis.solarData = solarData;', appContext, { timeout: 5000 });
 for (const c of cases.values()) {
   const coords = sites[c.location];
