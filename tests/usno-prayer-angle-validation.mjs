@@ -1,4 +1,4 @@
-const fs=require('node:fs');
+import fs from 'node:fs';
 const refs=JSON.parse(fs.readFileSync('USNO_Reference_Results.json','utf8'));
 const csv=fs.readFileSync('Candidate_Integrated_SolarData.csv','utf8').trim().split(/\r?\n/);
 const header=csv.shift().split(',');
