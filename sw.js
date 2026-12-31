@@ -1,4 +1,4 @@
-const CACHE_NAME = "marine-qibla-mqval001-suncalc-candidate-v1";
+const CACHE_NAME = "marine-qibla-mqval001-suncalc-candidate-v2";
 const APP_FILES = [
   "./",
   "./index.html",
