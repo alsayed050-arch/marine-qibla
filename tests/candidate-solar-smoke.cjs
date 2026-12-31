@@ -19,7 +19,7 @@ assert.ok(inline, 'inline app script must exist');
 fs.writeFileSync('/tmp/marine-qibla-inline.js', inline[1]);
 const sw = fs.readFileSync('sw.js', 'utf8');
 assert.match(sw, /\.\/vendor\/suncalc-solar\.js/);
-assert.match(sw, /mqval001-suncalc-candidate-v1/);
+assert.match(sw, /mqval001-suncalc-candidate-v2/);
 assert.ok(fs.existsSync('vendor/SUNCALC-LICENSE.txt'));
 
 const csv = fs.readFileSync('Prayer_Event_Candidate_Results.csv', 'utf8').trim().split(/\r?\n/);
