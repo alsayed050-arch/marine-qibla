@@ -49,15 +49,21 @@ jobs:
             USNO_Asr_Summary.json
             USNO_Prayer_Angle_Detail.csv
             USNO_Prayer_Angle_Summary.json
+            SPA_Prayer_Angle_Detail.csv
+            SPA_Prayer_Angle_Summary.json
           if-no-files-found: ignore
       - name: Probe USNO celestial-navigation API schema
         run: node tests/usno-celnav-probe.mjs
       - name: Validate Shafi'i Asr against USNO celestial-navigation altitudes
         timeout-minutes: 45
         run: node tests/usno-asr-validation.mjs
-      - name: Validate Fajr and Isha depression-angle crossings against USNO
+      - name: Install independent NREL SPA reference
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pvlib pandas numpy
+      - name: Validate Fajr and Isha depression-angle crossings against NREL SPA
         timeout-minutes: 45
-        run: node tests/usno-prayer-angle-validation.mjs
+        run: python tests/nrel-spa-prayer-angle-validation.py
       - name: Install Playwright Chromium
         run: |
           npm install --no-save playwright
