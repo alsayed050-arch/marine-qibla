@@ -44,11 +44,11 @@ const server = http.createServer((req,res)=>{
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{timeout:10000}).catch(()=>{});
     const cacheState = await page.evaluate(async()=>{
       const keys=await caches.keys();
-      const cache=await caches.open('marine-qibla-mqval001-suncalc-candidate-v1');
+      const cache=await caches.open('marine-qibla-mqval001-suncalc-candidate-v2');
       const urls=await cache.keys();
       return {keys,urls:urls.map(x=>new URL(x.url).pathname)};
     });
-    if(!cacheState.keys.includes('marine-qibla-mqval001-suncalc-candidate-v1')) throw new Error('Candidate service-worker cache was not created');
+    if(!cacheState.keys.includes('marine-qibla-mqval001-suncalc-candidate-v2')) throw new Error('Candidate service-worker cache was not created');
     for(const asset of ['/index.html','/vendor/suncalc-solar.js','/manifest.webmanifest']) {
       if(!cacheState.urls.some(u=>u.endsWith(asset))) throw new Error('Missing precached asset '+asset);
     }
